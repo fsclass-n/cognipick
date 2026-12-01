@@ -387,6 +387,7 @@ footer.colo a{color:#dfe3ff;border-bottom:1px solid #3a4290}
   <div style="margin:76px 20px 0;padding:14px 18px;border:1px solid #c7c1ff;background:#efeeff;font-size:14px">
     JavaScript가 꺼져 있어 일부 인터랙션(미니 진단 · 갤러리)이 동작하지 않습니다. 주요 자료:
     <a href="https://cognipick.onrender.com">서비스</a> ·
+    <a href="present.html">온라인 발표</a> ·
     <a href="docs/cognipick_발표자료.pptx">발표자료 PPTX</a> ·
     <a href="https://github.com/fsclass-n/cognipick/blob/main/docs/presentation.md">발표 대본</a> ·
     <a href="https://github.com/fsclass-n/cognipick">GitHub</a>
@@ -408,7 +409,7 @@ footer.colo a{color:#dfe3ff;border-bottom:1px solid #3a4290}
           <p class="sub"><b>cognipick</b>(Cognition + Pick)은 기업 채용·직무 데이터를 역량 단위로 분석하고, 학습자의 AI 역량 진단과 맞붙여 <b>지금 먼저 배울 강의와 학습 로드맵</b>을 골라 주는 AI 학습 플랫폼입니다. 수강·진도·AI 튜터, 그리고 관리자 운영 시스템까지 하나로 이어집니다.</p>
           <div class="cbtns">
             <a class="btn pri" href="https://cognipick.onrender.com" target="_blank" rel="noopener"><i class="fa-solid fa-rocket" aria-hidden="true"></i>라이브 서비스</a>
-            <a class="btn line" href="docs/cognipick_발표자료.pptx"><i class="fa-solid fa-file-powerpoint" aria-hidden="true"></i>발표자료 PPTX</a>
+            <a class="btn line" href="present.html" target="_blank" rel="noopener"><i class="fa-solid fa-play" aria-hidden="true"></i>온라인 발표 보기</a>
             <a class="btn line" href="https://github.com/fsclass-n/cognipick" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
           </div>
           <div class="stats"><span>사용자 역할 <b>4</b></span><span>API 라우터 <b>5</b></span><span>페이지 <b>14</b></span><span>테이블 <b>9</b></span><span>pytest <b>9</b></span></div>
@@ -788,7 +789,8 @@ const DOCS=[
  ['서비스','https://cognipick.onrender.com','cognipick.onrender.com · 테스트 계정 간편 로그인'],
  ['API 문서',"https://cognipick-api.onrender.com/docs",'FastAPI 자동 문서 (Render 무료 플랜은 첫 요청이 느릴 수 있음)'],
  ['Netlify 데모','https://cognipick.netlify.app','cognipick.netlify.app'],
- ['발표자료','docs/cognipick_발표자료.pptx','PPTX · 16장 · 발표자 노트에 대본 포함'],
+ ['온라인 발표','present.html','브라우저에서 바로 발표 · 전체 화면 · 발표자 보기(노트·타이머) · 키보드 넘김'],
+ ['발표자료 PPTX','docs/cognipick_발표자료.pptx','원본 PPTX 다운로드 · 16장 · 발표자 노트에 대본 포함'],
  ['발표 대본',GH+'/blob/main/docs/presentation.md','장별 누적 시각 · 스크립트'],
  ['산출물 5종',GH+'/tree/main/docs/산출물','기획분석 · 설계 · 구현 · 배포 · 피드백 (hwpx)'],
  ['진행일지 5종',GH+'/tree/main/docs','프로젝트_진행일지_1~5단계 (hwpx)'],
@@ -920,7 +922,7 @@ $('#docs').innerHTML=DOCS.map(([k,u,d])=>{const ext=/^https?:/.test(u);return`<a
 
 /* ---------- 강의실 ---------- */
 const V=VIDEOS[0];
-function slateHTML(){return`<div class="slate"><span class="rec">● REC STANDBY</span><h3>${V.code} · 녹화 준비 중</h3><p>발표·시연 영상은 아직 녹화되지 않았습니다. 대본과 발표자료는 지금 바로 볼 수 있습니다.</p><div class="bt"><a class="btn pri sm" href="${GH}/blob/main/docs/presentation.md" target="_blank" rel="noopener">발표 대본 읽기</a><a class="btn line sm" style="color:#dfe3ff" href="docs/cognipick_발표자료.pptx">발표자료 PPTX</a></div></div>`}
+function slateHTML(){return`<div class="slate"><span class="rec">● REC STANDBY</span><h3>${V.code} · 녹화 준비 중</h3><p>발표·시연 영상은 아직 녹화되지 않았습니다. 대본과 발표자료는 지금 바로 볼 수 있습니다.</p><div class="bt"><a class="btn pri sm" href="${GH}/blob/main/docs/presentation.md" target="_blank" rel="noopener">발표 대본 읽기</a><a class="btn line sm" style="color:#dfe3ff" href="present.html" target="_blank" rel="noopener">온라인 발표 보기</a></div></div>`}
 const stage=$('#stage');
 function mountVideo(t){
   stage.innerHTML=`<video controls playsinline preload="metadata" src="${V.src}">${V.track?`<track kind="subtitles" srclang="ko" src="${V.track}" default>`:''}</video>`;

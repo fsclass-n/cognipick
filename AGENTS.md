@@ -21,6 +21,7 @@
 
 ## Presentation
 - Edit `tools/build_presentation.py` (slide data `D` = text/script, `s1..s16` = layouts), then `.venv/Scripts/python tools/build_presentation.py` -> `docs/cognipick_발표자료.pptx` + `docs/presentation.md` (deps: `tools/requirements.txt`).
+- Online presentation: `present.html` (root, linked from index.html cover) reads `docs/assets/slides/slides.js` + `s01..s16.jpg`. After rebuilding the PPTX run `.venv/Scripts/python tools/export_present_assets.py` (PowerPoint COM + ffmpeg + python-pptx) to refresh them. `TARGET` (per-slide seconds) in present.html must match the `(M:SS 누적 · K초)` headers in `docs/presentation.md`. Presenter view = `present.html?view=presenter` (BroadcastChannel `cognipick-present`).
 - Screenshots in `docs/assets/*.png` are real captures (Playwright against local app). Speaker: 김모란. Be honest: demand numbers are seed data; real crawler is roadmap.
 
 ## Docs (journals · deliverables)

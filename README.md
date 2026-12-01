@@ -61,6 +61,7 @@
 | 🔌 API | 백엔드 · API 문서 | [cognipick-api.onrender.com](https://cognipick-api.onrender.com) · [/docs](https://cognipick-api.onrender.com/docs) |
 | 🖥️ 데모 | Netlify 프런트 데모 | [cognipick.netlify.app](https://cognipick.netlify.app) |
 | 📖 포트폴리오 | GitHub Pages | [fsclass-n.github.io/cognipick](https://fsclass-n.github.io/cognipick/) |
+| ▶ 온라인 발표 | 브라우저에서 바로 발표 (전체 화면 · 발표자 보기) | [present.html](https://fsclass-n.github.io/cognipick/present.html) |
 | 📊 발표 | 발표 자료 (16장) | [docs/cognipick_발표자료.pptx](docs/cognipick_발표자료.pptx) · [발표 대본](docs/presentation.md) |
 | 📄 문서 | 진행일지 · 산출물 · PDF | [docs/](docs/) · [docs/pdf/](docs/pdf/) |
 | 🎬 시연 영상 | 발표·시연 영상 | `[제작 예정]` |
