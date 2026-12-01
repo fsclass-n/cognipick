@@ -14,6 +14,8 @@
 [![Render](https://img.shields.io/badge/Deployed_on-Render-46E3B7?style=flat-square&logo=render&logoColor=white)](https://cognipick-api.onrender.com/health)
 [![Netlify](https://img.shields.io/badge/Demo-Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white)](https://cognipick.netlify.app)
 
+### 👉 [포트폴리오 바로가기 — https://fsclass-n.github.io/cognipick/](https://fsclass-n.github.io/cognipick/)
+
 > AI 기반 지능형 학습 플랫폼 & 기업 수요 분석 비즈니스 플랫폼 · 3조 팀 프로젝트 (김모란(조장) · 박미금 · 이오리 · 홍기흥)
 
 ---

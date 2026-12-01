@@ -3,347 +3,957 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>cognipick · AI 기반 지능형 학습 플랫폼 | 3조 포트폴리오</title>
-<meta name="description" content="기업이 찾는 역량을 데이터로 읽고, 학습자의 AI 역량 진단과 맞붙여 맞춤 학습 경로를 추천하는 cognipick — 3조 팀 프로젝트 포트폴리오." />
+<title>cognipick — 기업이 찾는 역량을 데이터로 Pick</title>
+<meta name="description" content="기업 수요 데이터를 역량 단위로 분석하고, 학습자의 AI 역량 진단과 맞붙여 맞춤 학습 로드맵을 추천하는 AI 학습 플랫폼 개발 및 운영 시스템 — 3조 포트폴리오" />
 <meta property="og:title" content="cognipick — 기업이 찾는 역량을 데이터로 Pick" />
-<meta property="og:description" content="AI 기반 지능형 학습 플랫폼 & 기업 수요 분석 비즈니스 플랫폼 · FastAPI + React/Tailwind v4 · 실배포 서비스" />
-<meta property="og:image" content="docs/assets/home.png" />
-<meta name="theme-color" content="#0a0c1a" />
+<meta property="og:description" content="수요 분석 → AI 진단 → Pick 로드맵 → 수강·진도 → AI 튜터 → 운영 시스템까지. 한 권의 강의 교재로 읽는 포트폴리오." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://fsclass-n.github.io/cognipick/docs/assets/web/home.webp" />
+<meta name="theme-color" content="#f7f6f1" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%222%22%20y1%3D%222%22%20x2%3D%2230%22%20y2%3D%2230%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%236d5bff%22/%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%234a3aff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232e22a8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M17.4%201.4c7%20.5%2012.9%205%2013.2%2012.2.4%208.3-4.6%2016.6-13.3%2017-8.9.4-16-5-15.9-13.7C1.5%208.3%208.9.8%2017.4%201.4Z%22%20fill%3D%22url(%23g)%22/%3E%3Cpath%20d%3D%22M20.9%2010.6A7%207%200%201%200%2020.9%2021.4%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2223.6%22%20cy%3D%2216%22%20r%3D%222.5%22%20fill%3D%22%2320d6a5%22/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
-  --bg:#0a0c1a; --bg2:#0e1124; --panel:#12152e; --panel2:#171b3d; --line:#232a55; --line2:#313a72;
-  --ink:#eef0ff; --ink2:#a9b0dd; --ink3:#6d77ad;
-  --indigo:#6d5bff; --indigo2:#4a3aff; --indigo3:#2e22a8; --mint:#20d6a5; --mint2:#7ef0cd;
-  --amber:#fbbf24; --rose:#fb7185;
-  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
-  --display:"Sora","Pretendard Variable",Pretendard,sans-serif;
-  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --radius:18px;
+  --paper:#f7f6f1; --paper2:#efeee6; --rule:#dfe3ee; --margin:#c7c1ff; --line:#e2e5f2;
+  --ink:#0b0e2c; --ink2:#151a45; --fg:#141733; --muted:#626786;
+  --brand:#4a3aff; --brand-deep:#2e22a8; --brand-50:#efeeff; --brand-100:#e2dfff;
+  --hl:#d9fbef; --accent:#20d6a5; --accent-ink:#067a5c; --danger:#e5484d;
+  --display:'Sora','Pretendard Variable',Pretendard,system-ui,sans-serif;
+  --sans:'Pretendard Variable',Pretendard,'Noto Sans KR',system-ui,'Malgun Gothic',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.75;overflow-x:hidden;word-break:keep-all;
-  background-image:radial-gradient(900px 500px at 80% -10%,rgba(109,91,255,.16),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(32,214,165,.08),transparent 60%)}
-img{display:block;max-width:100%}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);background:var(--paper);color:var(--fg);line-height:1.8;font-size:16px;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+.console :focus-visible,.cover :focus-visible{outline-color:var(--accent)}
+::selection{background:var(--brand);color:#fff}
+h1,h2,h3,h4{font-family:var(--display);letter-spacing:-.03em;line-height:1.25}
 .mono{font-family:var(--mono)}
-.container{max-width:1120px;margin:0 auto;padding:0 24px}
-section{padding:88px 0}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);margin-bottom:14px}
-h2{font-family:var(--display);font-size:clamp(26px,4vw,38px);font-weight:700;line-height:1.25;margin-bottom:16px}
-.lead{color:var(--ink2);max-width:720px;font-size:16.5px}
-.accent{color:var(--mint)}
-/* ---------- nav ---------- */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,12,26,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .container{display:flex;align-items:center;justify-content:space-between;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.02em}
-.brand svg{width:30px;height:30px}
-.brand b{background:linear-gradient(120deg,#c7beff,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
-nav .links{display:flex;gap:26px;font-size:14px;color:var(--ink2)}
-nav .links a:hover{color:var(--mint)}
-nav .cta{background:linear-gradient(120deg,var(--indigo),var(--indigo2));color:#fff;padding:8px 18px;border-radius:999px;font-size:13.5px;font-weight:600}
-@media(max-width:760px){nav .links{display:none}}
-/* ---------- hero ---------- */
-.hero{padding:168px 0 96px;position:relative}
-.hero .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
-.chip{font-family:var(--mono);font-size:12px;padding:6px 13px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);background:rgba(23,27,61,.6)}
-.chip.mint{border-color:rgba(32,214,165,.5);color:var(--mint)}
-.hero h1{font-family:var(--display);font-size:clamp(42px,7vw,76px);font-weight:700;line-height:1.08;letter-spacing:-.03em;margin-bottom:22px}
-.hero h1 .grad{background:linear-gradient(115deg,#b3a8ff 0%,var(--indigo) 45%,var(--mint) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.sub{font-size:clamp(16px,2.2vw,20px);color:var(--ink2);max-width:760px;margin-bottom:36px}
-.hero p.sub b{color:var(--ink)}
-.btn-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:14px;font-weight:600;font-size:15px;transition:transform .15s,box-shadow .15s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tab{font-variant-numeric:tabular-nums}
+
+/* ---------- progress / header / drawer ---------- */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));z-index:80}
+.top{position:fixed;inset:0 0 auto 0;height:60px;z-index:60;background:rgba(247,246,241,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{height:100%;max-width:1400px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.04em}
+.logo svg{width:28px;height:28px}
+.nav{display:none;margin-left:auto;gap:4px}
+.nav a{font-size:13.5px;padding:6px 10px;border-radius:6px;color:var(--ink2);white-space:nowrap}
+.nav a small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--muted);line-height:1;letter-spacing:.04em;margin-bottom:1px}
+.nav a:hover{background:var(--brand-50)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;font-weight:600;font-size:14.5px;transition:transform .15s,background .15s;line-height:1.3}
 .btn:hover{transform:translateY(-2px)}
-.btn.primary{background:linear-gradient(120deg,var(--indigo),var(--indigo2));color:#fff;box-shadow:0 10px 34px rgba(74,58,255,.4)}
-.btn.mint{background:var(--mint);color:#06281e}
-.btn.ghost{border:1px solid var(--line2);background:rgba(23,27,61,.6);color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:820px}
-.stat{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
-.stat .n{font-family:var(--display);font-size:30px;font-weight:700;color:var(--mint)}
-.stat .l{font-size:12.5px;color:var(--ink3);letter-spacing:.06em}
-/* ---------- journey ---------- */
-.journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:36px}
-.step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
-.step .num{font-family:var(--mono);font-size:12px;color:var(--indigo);letter-spacing:.15em;margin-bottom:10px}
-.step h4{font-size:16px;margin-bottom:6px}
-.step p{font-size:13px;color:var(--ink3);line-height:1.6}
-.step .arr{position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--mint);font-size:16px;z-index:2}
-@media(max-width:900px){.step .arr{display:none}}
-/* ---------- features ---------- */
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:36px}
-.feat{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-.feat .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px;
-  background:linear-gradient(135deg,rgba(109,91,255,.25),rgba(32,214,165,.15));color:var(--mint2)}
-.feat h3{font-size:17.5px;margin-bottom:8px}
-.feat p{font-size:13.8px;color:var(--ink2);line-height:1.7}
-.feat code{font-family:var(--mono);font-size:11.5px;color:var(--mint);background:rgba(32,214,165,.08);padding:2px 7px;border-radius:6px}
-.feat .tags{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap}
-.feat .tags span{font-size:11px;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-/* ---------- shots ---------- */
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);transition:transform .2s,border-color .2s}
-.shot:hover{transform:translateY(-4px);border-color:var(--indigo)}
-.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.shot figcaption{padding:12px 16px;font-size:13px;color:var(--ink2);border-top:1px solid var(--line)}
-.shot.wide{grid-column:span 2}
-@media(max-width:820px){.shots{grid-template-columns:1fr}.shot.wide{grid-column:span 1}}
-/* ---------- arch ---------- */
-.arch{margin-top:36px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:34px;overflow-x:auto}
-.flow{display:flex;align-items:stretch;gap:0;min-width:860px}
-.node{flex:1;background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:18px;text-align:center}
-.node .t{font-family:var(--mono);font-size:11px;color:var(--indigo);letter-spacing:.14em;margin-bottom:8px;text-transform:uppercase}
-.node h5{font-size:14.5px;margin-bottom:4px}
-.node p{font-size:12px;color:var(--ink3);line-height:1.55}
-.connector{display:flex;align-items:center;justify-content:center;padding:0 10px;color:var(--mint);font-size:18px}
-.ext{margin-top:22px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.ext span{font-family:var(--mono);font-size:12px;border:1px dashed var(--line2);border-radius:999px;padding:7px 16px;color:var(--ink2)}
-/* ---------- stack ---------- */
-.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:36px}
-.scol{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.scol h4{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);margin-bottom:14px}
-.scol li{list-style:none;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.scol li:last-child{border-bottom:0}
-.scol li small{color:var(--ink3);font-size:12px;text-align:right}
-/* ---------- trouble ---------- */
-.tbl{margin-top:36px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.tbl table{width:100%;border-collapse:collapse;font-size:13.8px}
-.tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);background:var(--panel2);text-align:left;padding:13px 18px}
-.tbl td{padding:14px 18px;border-top:1px solid var(--line);color:var(--ink2);vertical-align:top}
-.tbl td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
-.tbl tr:hover td{background:rgba(23,27,61,.5)}
-/* ---------- team ---------- */
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:36px}
-.member{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.member .role{font-family:var(--mono);font-size:11px;color:var(--mint);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
-.member h4{font-size:18px;margin-bottom:8px}
-.member p{font-size:13px;color:var(--ink2);line-height:1.65}
-.member .badge{display:inline-block;font-size:10.5px;background:var(--indigo3);color:#d9d4ff;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px}
-/* ---------- resources ---------- */
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:36px}
-.rcard{display:flex;gap:16px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:border-color .15s,transform .15s}
-.rcard:hover{border-color:var(--mint);transform:translateY(-3px)}
-.rcard .ic{font-size:22px;color:var(--mint);margin-top:2px}
-.rcard h5{font-size:15px;margin-bottom:4px}
-.rcard p{font-size:12.5px;color:var(--ink3)}
-.note{margin-top:34px;border-left:3px solid var(--amber);background:rgba(251,191,36,.07);padding:16px 22px;border-radius:0 12px 12px 0;font-size:13.5px;color:var(--ink2)}
-footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--ink3);font-size:13px}
-footer .container{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer a:hover{color:var(--mint)}
+.btn.pri{background:var(--brand);color:#fff}
+.btn.pri:hover{background:var(--brand-deep)}
+.btn.line{border:1.5px solid currentColor}
+.btn.sm{padding:8px 15px;font-size:13px}
+.top .btn{margin-left:auto}
+.burger{width:40px;height:40px;position:relative;border-radius:8px}
+.burger span{position:absolute;left:10px;right:10px;height:2px;background:var(--ink);transition:transform .25s,opacity .2s}
+.burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:19px}.burger span:nth-child(3){top:25px}
+.burger.x span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.x span:nth-child(2){opacity:0}
+.burger.x span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#ov{position:fixed;inset:0;background:rgba(11,14,44,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:90}
+#ov.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(86vw,340px);background:var(--paper);z-index:100;transform:translateX(100%);transition:transform .3s cubic-bezier(.22,.8,.2,1);padding:20px 22px 28px;overflow:auto;border-left:1px solid var(--line)}
+#drawer.on{transform:none}
+#drawer h3{font-size:12px;font-family:var(--mono);letter-spacing:.14em;color:var(--muted);margin:22px 0 8px;text-transform:uppercase}
+#drawer .dl a{display:flex;justify-content:space-between;padding:9px 4px;border-bottom:1px solid var(--line);font-size:15px}
+#drawer .dl a small{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.close{float:right;width:38px;height:38px;border-radius:8px;font-size:18px}
+@media(min-width:1100px){.nav{display:flex}.top .btn{margin-left:8px}.burger{display:none}}
+
+/* ---------- TOC sidebar & mobile progress ---------- */
+.toc{display:none;position:fixed;top:60px;left:0;bottom:0;width:240px;padding:22px 18px 28px;background:var(--paper2);border-right:1px solid var(--line);overflow:auto;z-index:40}
+.toc h2{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;font-weight:500}
+.pbox{margin:12px 0 16px}
+.ptrack{height:8px;background:#fff;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.pfill{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:99px}
+.ptxt{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px;font-family:var(--mono)}
+.toc li a{display:flex;align-items:center;gap:9px;padding:5px 6px;border-radius:6px;font-size:13px;line-height:1.4;color:var(--muted)}
+.toc li a:hover{background:#fff}
+.toc li a[aria-current=true]{background:#fff;color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 var(--brand)}
+.ck{flex:none;width:16px;height:16px;border:1.5px solid #b9bdd6;border-radius:4px;display:grid;place-items:center;font-size:9px;color:transparent;background:#fff}
+.done .ck{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.toc .cd{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.8;display:block}
+#mprog{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(247,246,241,.96);border-top:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:12px;font-size:12px;font-family:var(--mono)}
+#mprog .ptrack{flex:1;height:6px}
+#mprog button{padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:12px}
+@media(min-width:1280px){.toc{display:block}#mprog{display:none}main,footer.colo{margin-left:240px}}
+
+/* ---------- sections ---------- */
+.sec{position:relative;padding:112px 0}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px;position:relative}
+.paper{background-color:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#e9ebf3 31px,#e9ebf3 32px)}
+.paper::before{content:"";position:absolute;left:max(10px,calc(50% - 570px));top:0;bottom:0;width:2px;background:var(--margin);opacity:.55}
+.console{background:var(--ink);color:#dfe3ff}
+.console .muted,.console p.mu{color:#a9b0dd}
+.sh{position:relative;display:flex;gap:18px;align-items:flex-end;margin-bottom:40px}
+.sh .no{font-family:var(--display);font-weight:300;font-size:clamp(88px,15vw,168px);line-height:.8;color:#d9dcef;letter-spacing:-.06em;user-select:none}
+.console .sh .no{color:#262d6b}
+.sh .code{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--brand);text-transform:uppercase;margin-bottom:6px}
+.console .sh .code{color:var(--accent)}
+.sh h2{font-size:clamp(26px,4vw,40px)}
+.lead{font-size:17.5px;max-width:720px;margin-bottom:28px}
+.pg{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1100px){.pg.note{grid-template-columns:minmax(0,1fr) 230px}}
+.memo{position:relative;align-self:start;background:var(--brand-50);border:1px dashed var(--brand);border-radius:4px;padding:14px 16px;font-size:13.5px;line-height:1.65;transform:rotate(-1.2deg);color:var(--ink2)}
+.memo b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--brand);text-transform:uppercase;margin-bottom:4px}
+.console .memo{background:#10163f;border-color:var(--accent);color:#dfe3ff}
+.console .memo b{color:var(--accent)}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px 22px}
+.console .card{background:var(--ink2);border-color:#2a3070}
+.cols{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.cols.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.cols.two.r{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.prose p{margin-bottom:16px}
+.prose p:last-child{margin-bottom:0}
+.prose ul.dot li{position:relative;padding-left:18px;margin-bottom:6px}
+.prose ul.dot li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;border-radius:2px;background:var(--brand)}
+.console .prose ul.dot li::before{background:var(--accent)}
+code,.ic{font-family:var(--mono);font-size:.86em;background:var(--brand-50);color:var(--brand-deep);padding:1px 6px;border-radius:4px}
+.console code{background:#10163f;color:var(--accent)}
+.fig{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;text-align:left;display:block;width:100%}
+.fig img{width:100%;height:auto}
+.fig figcaption,.fig .cap{display:block;padding:9px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);font-family:var(--mono);line-height:1.5}
+.console .fig{background:var(--ink2);border-color:#2a3070}
+.console .fig figcaption{color:#a9b0dd;border-color:#2a3070}
+.tape{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--brand-100);color:var(--brand-deep);padding:3px 9px;border-radius:3px;transform:rotate(-1deg)}
+.console .tape{background:#2a2470;color:#d9d4ff}
+.formula{font-family:var(--mono);font-size:12.5px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);padding:16px 20px;border-radius:4px;overflow-x:auto;white-space:pre;line-height:2;color:var(--ink)}
+.foot{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+.console .foot{color:#a9b0dd}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13.5px;font-weight:600;color:var(--brand);border-bottom:1.5px solid var(--brand);padding-bottom:1px}
+.console .cta{color:var(--accent);border-color:var(--accent)}
+.hl{background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 88%/0% 52%;transition:background-size .9s ease .25s;padding:0 2px}
+.in .hl,.hl.in{background-size:100% 52%}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.js .reveal.in{opacity:1;transform:none}
+.status{font-family:var(--mono);font-size:12px;background:#070a22;color:#a9b0dd;border:1px solid #2a3070;border-radius:4px 4px 0 0;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.status b{color:var(--accent);font-weight:500}.status em{color:#ffb4b7;font-style:normal}
+
+/* ---------- cover ---------- */
+.hero{padding:116px 0 88px}
+.hero .grid{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.hero .grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:stretch}.book,.cover{height:100%}}
+.book{perspective:1600px}
+.cover{position:relative;display:flex;min-height:560px;border-radius:4px 14px 14px 4px;overflow:hidden;color:#fff;background:linear-gradient(150deg,var(--brand) 0%,var(--brand-deep) 70%,#211a76 100%);box-shadow:0 30px 60px -28px rgba(46,34,168,.6),0 2px 0 rgba(255,255,255,.18) inset;transform-origin:left center;animation:open .6s cubic-bezier(.22,.8,.2,1) both}
+@keyframes open{from{transform:rotateY(-24deg)}to{transform:none}}
+.spine{flex:none;width:46px;background:rgba(11,14,44,.38);display:flex;align-items:center;justify-content:center;border-right:2px solid rgba(255,255,255,.18)}
+.spine span{writing-mode:vertical-rl;font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:#d9d4ff;text-transform:uppercase}
+.cbody{position:relative;padding:34px 34px 30px;display:flex;flex-direction:column;gap:18px;flex:1;min-width:0}
+.edition{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:#c7c1ff;text-transform:uppercase;flex-wrap:wrap}
+.cover h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.045em;line-height:1.12}
+.cover h1 .hl{background-image:linear-gradient(rgba(32,214,165,.55),rgba(32,214,165,.55))}
+.cover .sub{font-size:15.5px;color:#e2dfff;line-height:1.75;max-width:520px}
+.authors{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#fff;margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,.22)}
+.authors i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:#c7c1ff;margin-left:4px}
+.cbtns{display:flex;gap:10px;flex-wrap:wrap}
+.cover .btn.pri{background:#fff;color:var(--brand-deep)}
+.cover .btn.line{color:#fff}
+.stats{display:flex;gap:8px 16px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:#c7c1ff}
+.stats b{color:#fff;font-weight:700}
+.ring{position:absolute;right:-70px;bottom:-70px;width:300px;opacity:.12;pointer-events:none}
+
+/* mini diagnosis */
+.quiz{background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px 22px 18px;position:relative;box-shadow:6px 6px 0 var(--brand-100)}
+.quiz .qh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.quiz .qh h2{font-size:20px}
+.quiz .qh span{font-family:var(--mono);font-size:11px;color:var(--brand);letter-spacing:.1em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{padding:5px 11px;border:1px solid var(--line);border-radius:5px;font-size:12.5px;background:var(--paper);color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.q{border:0;margin-bottom:14px;min-width:0}
+.q legend{font-size:14px;font-weight:600;line-height:1.5;margin-bottom:6px;padding:0}
+.q legend small{font-family:var(--mono);font-size:10.5px;color:var(--brand);display:block;letter-spacing:.08em}
+.q label{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;padding:4px 8px;border-radius:5px;cursor:pointer;line-height:1.5}
+.q label:hover{background:var(--brand-50)}
+.q input[type=radio]{accent-color:var(--brand);margin-top:5px;flex:none}
+.q .conf label{padding:0;background:none;cursor:default}
+.conf{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin:6px 8px 0}
+.conf input{flex:1;accent-color:var(--brand)}
+.conf output{font-family:var(--mono);color:var(--ink);width:2ch;text-align:right}
+.qbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.res{margin-top:16px;border-top:2px dashed var(--line);padding-top:14px}
+.res .big{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.res .big b{font-family:var(--display);font-size:34px;color:var(--brand)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:2px 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.picks li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.picks .mt{flex:none;font-family:var(--mono);font-weight:700;color:var(--accent-ink);width:3.4ch}
+.picks small{display:block;color:var(--muted);font-size:12px}
+.fine{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.55}
+
+/* ---------- intro / lessons ---------- */
+.goals{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.goals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.goal{background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:4px;padding:18px 18px 16px}
+.goal .cd,.card .cd{font-family:var(--mono);font-size:11px;color:var(--brand);letter-spacing:.12em}
+.goal h3{font-size:17px;margin:4px 0 6px}
+.goal p{font-size:14px;color:var(--muted);line-height:1.65}
+.jtabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+.steps{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);counter-reset:s}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 14px 12px;font-size:13.5px;line-height:1.6}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--brand);letter-spacing:.1em;display:block;margin-bottom:2px}
+.console .step{background:var(--ink2);border-color:#2a3070}
+.console .step .n{color:var(--accent)}
+.road{display:grid;gap:0;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+@media(min-width:760px){.road{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.road>div{padding:16px 18px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6}
+@media(min-width:760px){.road>div{border-bottom:0;border-right:1px solid var(--line)}.road>div:last-child{border-right:0}}
+.road h4{font-size:15px;margin-bottom:4px}
+.road .lv{font-family:var(--mono);font-size:11px;color:var(--brand)}
+.road .bar{height:6px;border-radius:3px;background:var(--brand);margin-bottom:10px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.qa .qq{font-weight:700;margin-bottom:10px;font-size:14.5px}
+.qa .qq i{font-style:normal;font-family:var(--mono);color:var(--brand);margin-right:6px}
+.qa .aa{font-size:14.5px;min-height:5.2em;line-height:1.75}
+.src{display:inline-block;margin-top:8px;font-size:12px;font-family:var(--mono);padding:4px 10px;border-radius:4px;background:var(--hl);color:var(--accent-ink)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+.tbl table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
+.tbl th{background:var(--paper2);text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 14px;font-weight:500}
+.tbl td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;line-height:1.6}
+.tbl td:first-child{font-weight:700;white-space:nowrap}
+.console .tbl{background:var(--ink2);border-color:#2a3070}
+.console .tbl th{background:#10163f;color:#a9b0dd}
+.console .tbl td{border-color:#2a3070}
+.diag{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px}
+.console .diag{background:var(--ink2);border-color:#2a3070}
+.diag svg text{font-family:var(--sans)}
+
+/* ids */
+.ids{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.ids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.ids{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.idc{position:relative;background:var(--ink2);border:1px solid #3a4290;border-radius:10px;padding:14px 16px 16px;overflow:hidden;font-size:13px;line-height:1.55}
+.idc::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--c,var(--brand))}
+.idc .t{font-family:var(--mono);font-size:10.5px;color:var(--accent);letter-spacing:.12em;margin-top:8px}
+.idc h4{font-size:17px;margin:2px 0 8px;color:#fff}
+.idc .pic{width:38px;height:38px;border-radius:6px;background:#10163f;border:1px solid #3a4290;float:right;display:grid;place-items:center;color:var(--c,var(--brand-100));font-size:15px}
+.idc .tag{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:3px;background:var(--c,var(--brand));color:#fff}
+.flow{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin:22px 0}
+@media(min-width:860px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow .step{background:var(--ink2);border-color:#2a3070}
+.flow .step.hot{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.flow .step .n{color:var(--accent)}
+.flow .step.hot .n{color:#ffb4b7}
+.sched td:first-child{font-family:var(--mono);color:var(--accent)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{font-family:var(--mono);font-size:12px;padding:5px 12px;border:1px solid #3a4290;border-radius:99px;color:#dfe3ff}
+.pill.ok{border-color:var(--accent);color:var(--accent)}
+
+/* gallery */
+.gal{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-auto-flow:dense}
+@media(min-width:620px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gal .fig{transition:box-shadow .2s,transform .2s;cursor:zoom-in}
+.gal .fig:hover{transform:translateY(-3px);box-shadow:0 12px 26px -16px rgba(11,14,44,.5)}
+.gal .fig.m img{aspect-ratio:16/10;object-fit:cover;object-position:top}
+.gal .fig.open{grid-column:1/-1;cursor:zoom-out}
+.gal .fig.open.m img{aspect-ratio:auto;width:auto;max-width:100%;max-height:78vh;margin:0 auto;object-fit:contain}
+.gal .fig.open.m{text-align:center}
+.gal .fig.open.m .cap{text-align:left}
+
+/* errata */
+.err{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.err{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.er{position:relative;background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px 16px 20px}
+.er .no{font-family:var(--mono);font-size:11px;color:var(--danger);letter-spacing:.1em}
+.er h3{font-size:16.5px;margin:3px 0 8px;color:var(--danger);text-decoration:line-through;text-decoration-thickness:2px;font-weight:600}
+.er p{font-size:14px;line-height:1.65;margin-bottom:6px}
+.er p b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;margin-right:6px;color:var(--muted)}
+.er .fix{color:var(--accent-ink);font-weight:600}
+.er .fix b{color:var(--accent-ink)}
+.er .score{position:absolute;right:14px;top:10px;font-family:'Sora',sans-serif;font-weight:700;font-size:22px;color:var(--danger);transform:rotate(-8deg);border:2px solid var(--danger);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:13px}
+
+/* transcript */
+.tr{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tr .col{background:var(--ink2);border:1px solid #2a3070;border-radius:6px;overflow:hidden}
+.tr .col h3{font-size:15px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a3070}
+.tr .col h3 i{font-style:normal;font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:3px}
+.tr .p h3 i{background:var(--accent);color:var(--ink)}
+.tr .s h3 i{background:#4a3aff;color:#fff}
+.tr .x h3 i{background:#3a4290;color:#dfe3ff}
+.tr li{padding:9px 16px;border-bottom:1px solid #232a63;font-size:13.5px;line-height:1.55;display:flex;gap:9px}
+.tr li:last-child{border-bottom:0}
+.tr .p li::before{content:"✓";color:var(--accent);font-weight:700}
+.tr .s li::before{content:"S";color:#a59bff;font-family:var(--mono);font-weight:700}
+.tr .x li::before{content:"○";color:#8089c4}
+
+/* faculty */
+.fac{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:620px){.fac{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.fac{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.prof{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px 18px;position:relative}
+.prof .av{width:54px;height:54px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:20px;margin-bottom:12px}
+.prof .cd{font-family:var(--mono);font-size:11px;color:var(--brand);letter-spacing:.1em}
+.prof h3{font-size:19px;margin:2px 0 2px}
+.prof .rl{font-size:13px;color:var(--muted);margin-bottom:10px}
+.prof p{font-size:13.5px;line-height:1.65}
+.prof .bd{position:absolute;right:14px;top:14px;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:120px}
+.prof .bd span{font-size:10.5px;font-family:var(--mono);padding:2px 7px;border-radius:3px;background:var(--hl);color:var(--accent-ink);font-weight:700}
+
+/* lecture */
+.mon{border:1px solid #2a3070;border-radius:8px;overflow:hidden;background:#070a22}
+.stage{position:relative;aspect-ratio:16/9;background:#0e1440}
+.slate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px),linear-gradient(160deg,#1a2252,#0e1440)}
+.slate .rec{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:#ffb4b7}
+.slate h3{font-size:clamp(20px,3.4vw,32px);color:#fff}
+.slate p{font-size:14px;color:#a9b0dd;max-width:460px;line-height:1.6}
+.slate .bt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.stage .poster,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--brand);color:#fff;font-size:24px;display:grid;place-items:center}
+.monbar{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;font-family:var(--mono);font-size:11.5px;color:#a9b0dd;border-top:1px solid #2a3070;flex-wrap:wrap}
+.roll{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);margin-top:18px}
+@media(min-width:620px){.roll{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.roll{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.roll a,.roll button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;padding:9px 12px;border:1px solid #2a3070;border-radius:6px;background:var(--ink2);font-size:13px;line-height:1.45}
+.roll a:hover,.roll button:hover{border-color:var(--accent)}
+.roll .tc{flex:none;font-family:var(--mono);font-size:11px;color:var(--accent)}
+.roll small{display:block;font-family:var(--mono);font-size:10px;color:#8089c4}
+.roll .cur{border-color:var(--brand);background:#1b2268;box-shadow:inset 3px 0 0 var(--brand)}
+.roll .past .tc::after{content:" ✓"}
+
+/* certificate */
+.cert{position:relative;max-width:860px;margin:0 auto;background:#fffdf7;border:2px solid var(--brand-deep);outline:2px solid var(--margin);outline-offset:-12px;border-radius:4px;padding:52px 46px 40px;text-align:center}
+.cert h2{font-size:clamp(26px,4vw,38px);letter-spacing:.2em;color:var(--brand-deep);margin-bottom:6px}
+.cert .en{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--muted);margin-bottom:22px}
+.cert .who{font-size:15px;margin-bottom:24px;color:var(--ink2)}
+.docs{display:grid;gap:8px;text-align:left;margin:0 auto 26px;max-width:720px}
+.docs a{display:flex;gap:14px;align-items:baseline;padding:9px 6px;border-bottom:1px dotted #b9bdd6;font-size:14.5px;overflow-wrap:anywhere}
+.docs a:hover{background:var(--brand-50)}
+.docs .k{flex:none;width:8.6em;font-family:var(--mono);font-size:11.5px;color:var(--brand);letter-spacing:.04em}
+.docs .v small{display:block;color:var(--muted);font-size:12px}
+.seal{width:96px;margin:6px auto 4px;transform:rotate(-8deg)}
+.joke{font-size:13px;color:var(--muted)}
+footer.colo{background:var(--ink);color:#a9b0dd;padding:48px 0 90px;font-size:13px;line-height:1.8}
+footer.colo .wrap{display:grid;gap:18px}
+footer.colo b{color:#fff}
+footer.colo a{color:#dfe3ff;border-bottom:1px solid #3a4290}
+@media(min-width:1280px){footer.colo{padding-bottom:48px}}
+@media(max-width:700px){.sec{padding:72px 0}.hero{padding:96px 0 64px}.cbody{padding:26px 22px 24px}.cert{padding:40px 20px 30px}.spine{width:34px}.sh{gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}.hl{background-size:100% 52%}}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="container">
-    <a class="brand" href="#top">
-      <svg viewBox="0 0 32 32"><defs><linearGradient id="lg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#6d5bff"/><stop offset=".6" stop-color="#4a3aff"/><stop offset="1" stop-color="#2e22a8"/></linearGradient></defs><path d="M17.4 1.4c7 .5 12.9 5 13.2 12.2.4 8.3-4.6 16.6-13.3 17-8.9.4-16-5-15.9-13.7C1.5 8.3 8.9.8 17.4 1.4Z" fill="url(#lg)"/><path d="M20.9 10.6A7 7 0 1 0 20.9 21.4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="23.6" cy="16" r="2.5" fill="#20d6a5"/></svg>
-      <b>cognipick</b>
-    </a>
-    <div class="links">
-      <a href="#features">기능</a><a href="#screens">화면</a><a href="#arch">아키텍처</a><a href="#stack">기술</a><a href="#team">팀</a><a href="#res">자료</a>
-    </div>
-    <a class="cta" href="https://cognipick.onrender.com" target="_blank" rel="noopener">서비스 열기</a>
-  </div>
-</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="pg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#6d5bff"/><stop offset=".6" stop-color="#4a3aff"/><stop offset="1" stop-color="#2e22a8"/></linearGradient>
+    <symbol id="peb" viewBox="0 0 32 32"><path d="M17.4 1.4c7 .5 12.9 5 13.2 12.2.4 8.3-4.6 16.6-13.3 17-8.9.4-16-5-15.9-13.7C1.5 8.3 8.9.8 17.4 1.4Z" fill="url(#pg)"/><path d="M20.9 10.6A7 7 0 1 0 20.9 21.4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="23.6" cy="16" r="2.5" fill="#20d6a5"/></symbol>
+    <symbol id="ring" viewBox="0 0 32 32"><path d="M20.9 10.6A7 7 0 1 0 20.9 21.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="23.6" cy="16" r="2.5" fill="currentColor"/></symbol>
+  </defs>
+</svg>
 
-<header class="hero" id="top">
-  <div class="container">
-    <div class="tag-row">
-      <span class="chip mint">Final Project · 3조</span>
-      <span class="chip">FastAPI + React 19 + Tailwind v4</span>
-      <span class="chip">Gemini AI + 규칙 폴백</span>
-      <span class="chip">Render 실배포</span>
-    </div>
-    <h1>기업이 찾는 역량을<br/><span class="grad">데이터로 Pick</span> 하는 학습 플랫폼</h1>
-    <p class="sub"><b>cognipick</b>(Cognition + Pick)은 기업 채용·직무 데이터를 분석해 요구 역량을 도출하고, 학습자의 <b>AI 역량 진단</b> 결과와 맞붙여 <b>지금 먼저 배울 강의와 학습 로드맵</b>을 추천합니다. 수요 분석 → 진단 → 추천 → 수강 → AI 튜터 → 운영 관리까지 하나의 서비스로 연결합니다.</p>
-    <div class="btn-row">
-      <a class="btn primary" href="https://cognipick.onrender.com" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i> 라이브 서비스</a>
-      <a class="btn mint" href="docs/cognipick_발표자료.pptx"><i class="fa-solid fa-file-powerpoint"></i> 발표자료 PPTX</a>
-      <a class="btn ghost" href="https://github.com/fsclass-n/cognipick" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> 소스코드</a>
-      <a class="btn ghost" href="https://cognipick-api.onrender.com/docs" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i> API 문서</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><div class="n">4</div><div class="l">사용자 역할 · 읽기 전용 관리자</div></div>
-      <div class="stat"><div class="n">5</div><div class="l">API 라우터 · 30+ 엔드포인트</div></div>
-      <div class="stat"><div class="n">9</div><div class="l">DB 테이블 · pytest 테스트</div></div>
-      <div class="stat"><div class="n">14</div><div class="l">프런트 페이지</div></div>
-      <div class="stat"><div class="n">3</div><div class="l">배포 도메인 + OAuth 3사</div></div>
-    </div>
+<div id="bar" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="#cover" aria-label="cognipick 표지로"><svg aria-hidden="true"><use href="#peb"/></svg>cognipick</a>
+    <nav class="nav" id="nav" aria-label="주요 메뉴"></nav>
+    <a class="btn pri sm" href="https://cognipick.onrender.com" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>서비스 열기</a>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   </div>
 </header>
 
-<section id="journey">
-  <div class="container">
-    <div class="eyebrow">User Journey</div>
-    <h2>수요 분석부터 학습 완료까지,<br/>끊기지 않는 하나의 여정</h2>
-    <p class="lead">기존 학습 플랫폼은 '강의 목록 + 진도'에 머뭅니다. cognipick은 <span class="accent">기업 수요 데이터</span>에서 출발해 진단·추천·수강·튜터까지 이어지는 여정을 설계했습니다.</p>
-    <div class="journey">
-      <div class="step"><div class="num">STEP 1</div><h4>기업 수요 분석</h4><p>직무·산업·지역별 요구 역량 TOP · 급상승 트렌드를 확인</p><span class="arr">→</span></div>
-      <div class="step"><div class="num">STEP 2</div><h4>AI 역량 진단</h4><p>직무별 진단 문항으로 내 역량 점수와 요구 수준의 갭 측정</p><span class="arr">→</span></div>
-      <div class="step"><div class="num">STEP 3</div><h4>맞춤 학습 Pick</h4><p>갭을 메우는 추천 강의 6개 + 단계별 로드맵 + 예상 기간</p><span class="arr">→</span></div>
-      <div class="step"><div class="num">STEP 4</div><h4>수강 · 진도</h4><p>강의 수강신청, 진도율 관리, 나의 학습 현황 리포트</p><span class="arr">→</span></div>
-      <div class="step"><div class="num">STEP 5</div><h4>AI 튜터</h4><p>모르는 개념은 근거 강의 출처와 함께 즉시 질의응답</p></div>
+<div id="ov"></div>
+<aside id="drawer" aria-label="메뉴와 목차" aria-hidden="true">
+  <button class="close" id="dclose" aria-label="메뉴 닫기"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <h3>Menu</h3><div class="dl" id="dnav"></div>
+  <h3>Curriculum</h3><div class="dl" id="dtoc"></div>
+</aside>
+
+<aside class="toc" aria-label="커리큘럼 목차">
+  <h2>Curriculum</h2>
+  <div class="pbox"><div class="ptrack"><div class="pfill" id="pfill"></div></div><div class="ptxt"><span>진도율</span><span id="ppct" class="tab">0%</span></div></div>
+  <ul id="toc"></ul>
+</aside>
+<div id="mprog"><span id="mpct" class="tab">0%</span><div class="ptrack"><div class="pfill" id="mfill"></div></div><button id="mopen" aria-label="목차 열기">목차</button></div>
+
+<noscript>
+  <div style="margin:76px 20px 0;padding:14px 18px;border:1px solid #c7c1ff;background:#efeeff;font-size:14px">
+    JavaScript가 꺼져 있어 일부 인터랙션(미니 진단 · 갤러리)이 동작하지 않습니다. 주요 자료:
+    <a href="https://cognipick.onrender.com">서비스</a> ·
+    <a href="docs/cognipick_발표자료.pptx">발표자료 PPTX</a> ·
+    <a href="https://github.com/fsclass-n/cognipick/blob/main/docs/presentation.md">발표 대본</a> ·
+    <a href="https://github.com/fsclass-n/cognipick">GitHub</a>
+  </div>
+</noscript>
+
+<main>
+
+<!-- ================= 표지 ================= -->
+<section class="sec paper hero" id="cover">
+  <div class="wrap"><div class="grid">
+    <div class="book">
+      <div class="cover">
+        <div class="spine" aria-hidden="true"><span>cognipick · vol.1 · 3조</span></div>
+        <div class="cbody">
+          <div class="edition"><span>2026 · Final Project</span><span>CP-100 · 교재 표지</span></div>
+          <svg class="ring" aria-hidden="true"><use href="#ring"/></svg>
+          <h1>기업이 찾는 역량을<br/><span class="hl in">데이터로 Pick</span></h1>
+          <p class="sub"><b>cognipick</b>(Cognition + Pick)은 기업 채용·직무 데이터를 역량 단위로 분석하고, 학습자의 AI 역량 진단과 맞붙여 <b>지금 먼저 배울 강의와 학습 로드맵</b>을 골라 주는 AI 학습 플랫폼입니다. 수강·진도·AI 튜터, 그리고 관리자 운영 시스템까지 하나로 이어집니다.</p>
+          <div class="cbtns">
+            <a class="btn pri" href="https://cognipick.onrender.com" target="_blank" rel="noopener"><i class="fa-solid fa-rocket" aria-hidden="true"></i>라이브 서비스</a>
+            <a class="btn line" href="docs/cognipick_발표자료.pptx"><i class="fa-solid fa-file-powerpoint" aria-hidden="true"></i>발표자료 PPTX</a>
+            <a class="btn line" href="https://github.com/fsclass-n/cognipick" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+          </div>
+          <div class="stats"><span>사용자 역할 <b>4</b></span><span>API 라우터 <b>5</b></span><span>페이지 <b>14</b></span><span>테이블 <b>9</b></span><span>pytest <b>9</b></span></div>
+          <div class="authors"><span>김모란<i>조장·발표</i></span><span>박미금</span><span>이오리</span><span>홍기흥</span></div>
+        </div>
+      </div>
+    </div>
+
+    <form class="quiz" id="quiz" aria-labelledby="qtitle" onsubmit="return false">
+      <div class="qh"><h2 id="qtitle">1분 미니 진단</h2><span>CP-100 · 체험</span></div>
+      <div class="chips" id="qjobs" role="group" aria-label="직무 선택"></div>
+      <div id="qlist"></div>
+      <div class="qbtns">
+        <button type="button" class="btn pri sm" id="qgo">채점하기</button>
+        <a class="btn line sm" style="color:var(--brand)" href="https://cognipick.onrender.com/diagnosis" target="_blank" rel="noopener">실제 서비스에서 진단받기 <small style="font-weight:400">(로그인 필요)</small></a>
+      </div>
+      <div class="res" id="qres" hidden aria-live="polite"></div>
+      <p class="fine">페이지 내 근사 계산 · 실제 서비스는 최근 3개월 수요 데이터로 요구 수준을 산출합니다. 서버를 호출하지 않으며 결과는 저장되지 않습니다.</p>
+    </form>
+  </div></div>
+</section>
+
+<!-- ================= 머리말 ================= -->
+<section class="sec paper" id="intro">
+  <div class="wrap">
+    <div class="sh reveal"><span class="no" aria-hidden="true">00</span><div><p class="code">머리말 · 학습 목표</p><h2>왜 <span class="hl">감이 아니라 데이터</span>로 고를까</h2></div></div>
+    <div class="pg note">
+      <div>
+        <p class="lead reveal">학습자는 기업이 원하는 역량을 모른 채 강의를 고르고, 기업의 채용 요건은 교육 과정 설계로 이어지지 않습니다. cognipick은 이 단절을 <b>수요 → 진단 → 추천 → 수강 → 튜터</b>의 한 여정으로 잇고, 운영자가 그 전체를 관리할 수 있게 만든 학습 플랫폼입니다.</p>
+        <div class="goals reveal">
+          <div class="goal"><span class="cd">GOAL 1</span><h3>요구 역량을 안다</h3><p>직무·산업·지역별로 기업이 많이 찾는 역량과 최근 3개월 급상승 역량을 확인합니다.</p></div>
+          <div class="goal"><span class="cd">GOAL 2</span><h3>내 수준을 안다</h3><p>직무별 진단으로 역량 점수를 얻고, 기업 요구 수준과의 갭(Gap)을 숫자로 봅니다.</p></div>
+          <div class="goal"><span class="cd">GOAL 3</span><h3>끊기지 않고 배운다</h3><p>갭을 메우는 강의와 3단계 로드맵을 받고, 수강·진도·AI 튜터로 학습을 이어 갑니다.</p></div>
+        </div>
+      </div>
+      <aside class="memo reveal"><b>면접 포인트</b>추천의 근거를 "인기순"이 아니라 <u>요구 수준 − 내 점수</u>라는 계산식으로 설명할 수 있습니다. 표지의 미니 진단이 그 식을 그대로 돌립니다.</aside>
     </div>
   </div>
 </section>
 
-<section id="features" style="background:rgba(14,17,36,.5);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="container">
-    <div class="eyebrow">Key Features</div>
-    <h2>핵심 기능</h2>
-    <p class="lead">모든 AI 기능은 Gemini를 우선 사용하고, 키가 없거나 실패하면 <span class="accent">같은 계약의 규칙 기반 폴백</span>이 동작합니다. 어떤 환경에서도 서비스가 멈추지 않습니다.</p>
-    <div class="fgrid">
-      <div class="feat"><div class="ic"><i class="fa-solid fa-chart-column"></i></div><h3>기업 수요 분석 대시보드</h3><p>직무 · 산업 · 지역 필터로 요구 역량 TOP, 월별 트렌드, 최근 3개월 급상승 역량, 워드클라우드, 자연어 인사이트를 제공합니다. <code>GET /api/demand/overview</code></p><div class="tags"><span>다차원 집계</span><span>워드클라우드</span><span>인사이트 생성</span></div></div>
-      <div class="feat"><div class="ic"><i class="fa-solid fa-brain"></i></div><h3>AI 역량 진단</h3><p>직무별 진단 문항(Gemini 생성 또는 문제은행)을 풀면 역량별 점수와 기업 요구 수준 대비 <b>갭(Gap)</b>, 준비도를 산출합니다. <code>/api/learn/diagnosis</code></p><div class="tags"><span>문항 생성</span><span>갭 분석</span><span>준비도</span></div></div>
-      <div class="feat"><div class="ic"><i class="fa-solid fa-route"></i></div><h3>맞춤 학습 Pick</h3><p>갭이 큰 역량을 커버하는 강의에 점수를 매겨 추천 강의 6개와 단계별 학습 로드맵, 예상 기간을 제시합니다. <code>/api/learn/recommend</code></p><div class="tags"><span>커버리지 스코어링</span><span>로드맵</span></div></div>
-      <div class="feat"><div class="ic"><i class="fa-solid fa-comments"></i></div><h3>AI 튜터 (SSE 스트리밍)</h3><p>질문 토큰·역량 태그로 강의 코퍼스를 검색해 근거 강의(sources)와 함께 실시간 스트리밍 답변합니다. <code>/api/learn/tutor/chat</code></p><div class="tags"><span>SSE</span><span>출처 표기</span></div></div>
-      <div class="feat"><div class="ic"><i class="fa-solid fa-building"></i></div><h3>기업 수요 등록 + 구조화</h3><p>기업 담당자(company)가 요구사항을 입력하면 AI가 역량·수준으로 구조화해 저장합니다. 교육 과정 설계의 입력이 됩니다. <code>/api/demand/posts</code></p><div class="tags"><span>B2B</span><span>AI 구조화</span></div></div>
-      <div class="feat"><div class="ic"><i class="fa-solid fa-user-shield"></i></div><h3>읽기 전용 관리자</h3><p>관리자 화면은 그대로 조회하되, <code>admin_readonly</code> 토큰의 변경 요청은 서버 미들웨어가 403으로 차단합니다. 공개 테스트 계정의 보안 문제를 구조로 해결했습니다.</p><div class="tags"><span>read_only_guard</span><span>4역할 권한</span></div></div>
+<!-- ================= Lesson 01 ================= -->
+<section class="sec paper" id="l1">
+  <div class="wrap">
+    <div class="sh reveal"><span class="no" aria-hidden="true">01</span><div><p class="code">CP-101 · 기업 수요 분석</p><h2>기업이 <span class="hl">무엇을 요구하는지</span>부터 본다</h2></div></div>
+    <div class="pg note">
+      <div class="cols two r reveal">
+        <div class="prose">
+          <p>직무 · 산업 · 지역 필터로 요구 역량 TOP, 점유율, 월별 트렌드, 최근 3개월 급상승 역량, 워드클라우드, 자동 생성 인사이트를 한 번에 돌려줍니다.</p>
+          <ul class="dot">
+            <li>필터: 직무 6 · 산업 4 · 지역 4</li>
+            <li><code>GET /api/demand/overview?job=&amp;industry=&amp;region=</code></li>
+            <li>응답: <code>months</code> · <code>top_skills</code> · <code>trends</code> · <code>wordcloud</code> · <code>kpis</code> · <code>insights</code></li>
+            <li>기업 담당자(<code>company</code>)는 <code>/api/demand/posts</code>로 수요를 등록하고 역량·수준으로 구조화합니다</li>
+          </ul>
+          <div class="jtabs" id="djobs" role="group" aria-label="직무별 기초 가중치 보기"></div>
+          <div class="diag"><svg id="dsvg" viewBox="0 0 380 190" role="img" aria-label="직무별 역량 기초 가중치 막대 그래프"></svg><p class="foot"><span class="tape">시드 데이터 기준</span> 직무별 기초 가중치. 수치는 공공 데이터 분포를 흉내 낸 시드이며, 신기술일수록 월별 성장률이 높도록 설계했습니다. 실제 채용공고 수집은 로드맵입니다.</p></div>
+        </div>
+        <figure class="fig"><img src="docs/assets/web/demand.webp" width="1600" height="1000" loading="lazy" alt="기업 수요 분석 대시보드 화면"/><figcaption>Fig. 1-1 · 기업 수요 분석 · 실제 서비스 화면(시드 데이터)</figcaption></figure>
+      </div>
+      <aside class="memo reveal"><b>면접 포인트</b>수요 수치가 시드라는 점을 숨기지 않았습니다. 집계 쿼리와 화면은 실데이터로 바꿔도 그대로 동작하는 구조입니다.</aside>
     </div>
+    <a class="cta" data-slide="6" href="#">▶ 발표</a>
   </div>
 </section>
 
-<section id="screens">
-  <div class="container">
-    <div class="eyebrow">Screens</div>
-    <h2>실제 서비스 화면</h2>
-    <p class="lead">배포된 서비스를 Playwright로 직접 촬영한 화면입니다. 목업 이미지가 아닙니다.</p>
-    <div class="shots">
-      <figure class="shot wide"><img src="docs/assets/home.png" alt="메인 화면" loading="lazy"/><figcaption>메인 — 히어로 + 수요 TOP 역량 + 추천 강의</figcaption></figure>
-      <figure class="shot"><img src="docs/assets/demand.png" alt="기업 수요 분석" loading="lazy"/><figcaption>기업 수요 분석 대시보드</figcaption></figure>
-      <figure class="shot"><img src="docs/assets/diagnosis.png" alt="AI 역량 진단" loading="lazy"/><figcaption>AI 역량 진단 — 문항 · 갭 결과</figcaption></figure>
-      <figure class="shot"><img src="docs/assets/pick.png" alt="맞춤 학습 Pick" loading="lazy"/><figcaption>맞춤 학습 Pick — 추천 · 로드맵</figcaption></figure>
-      <figure class="shot"><img src="docs/assets/tutor.png" alt="AI 튜터" loading="lazy"/><figcaption>AI 튜터 — 스트리밍 답변 + 출처</figcaption></figure>
-      <figure class="shot"><img src="docs/assets/admin.png" alt="관리자" loading="lazy"/><figcaption>관리자 — 모니터링 대시보드</figcaption></figure>
-      <figure class="shot"><img src="docs/assets/login.png" alt="로그인" loading="lazy"/><figcaption>로그인 — 테스트 계정 · 소셜 3사</figcaption></figure>
-      <figure class="shot"><img src="docs/assets/m_home.png" alt="모바일 메인" loading="lazy"/><figcaption>모바일 메인</figcaption></figure>
-      <figure class="shot"><img src="docs/assets/m_drawer.png" alt="모바일 드로어" loading="lazy"/><figcaption>모바일 드로어 메뉴</figcaption></figure>
+<!-- ================= Lesson 02 ================= -->
+<section class="sec paper" id="l2">
+  <div class="wrap">
+    <div class="sh reveal"><span class="no" aria-hidden="true">02</span><div><p class="code">CP-102 · AI 역량 진단</p><h2>점수와 요구 수준의 <span class="hl">갭(Gap)</span>을 계산한다</h2></div></div>
+    <div class="pg note">
+      <div class="cols two reveal">
+        <div class="prose">
+          <p>직무별 진단 문항을 풀면 역량별 점수가 저장되고, 직무의 요구 수준과 비교한 갭·평균 점수·준비도가 계산됩니다.</p>
+          <div class="formula" role="math" aria-label="진단 점수 계산식">점수(s) = (정답 ? 60 : 0) + 자신감(1~5) × 8
+          ※ 미응답 역량은 20
+요구(s) = 55 + 40 × 공고빈도(s) / 최대빈도
+          ※ 직무별 최근 3개월 기준
+갭(s)   = max(0, 요구(s) − 점수(s))
+준비도  = Σ min(점수, 요구) / Σ 요구 × 100</div>
+          <p class="foot">문항은 Gemini가 생성하거나(키 등록 시) 직무별 문제은행에서 가져옵니다. 응답의 <code>engine</code> 필드가 어느 쪽인지 알려 줍니다. API: <code>/api/learn/diagnosis/questions · submit · latest</code></p>
+        </div>
+        <figure class="fig"><img src="docs/assets/web/diagnosis.webp" width="1600" height="1000" loading="lazy" alt="AI 역량 진단 화면"/><figcaption>Fig. 2-1 · AI 역량 진단 · 실제 서비스 화면</figcaption></figure>
+      </div>
+      <aside class="memo reveal"><b>면접 포인트</b>키가 없어도 같은 계약으로 문제은행이 응답합니다. "AI가 꺼져도 서비스는 켜져 있다"는 설계 원칙입니다.</aside>
     </div>
+    <a class="cta" data-slide="7" href="#">▶ 발표</a>
   </div>
 </section>
 
-<section id="arch" style="background:rgba(14,17,36,.5);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="container">
-    <div class="eyebrow">Architecture</div>
-    <h2>시스템 아키텍처</h2>
-    <p class="lead">React SPA ↔ FastAPI ↔ DB 3계층. 외부 연동은 Gemini · OAuth 3사 · Render API 세 곳이며, 비밀 값은 백엔드와 CI 시크릿에만 존재합니다.</p>
-    <div class="arch">
-      <div class="flow">
-        <div class="node"><div class="t">Client</div><h5>React SPA</h5><p>14 페이지 · 보호 라우트<br/>SVG 차트 · JWT Bearer</p></div>
-        <div class="connector">→</div>
-        <div class="node"><div class="t">Edge</div><h5>Render Static Site</h5><p>cognipick.onrender.com<br/>Netlify 데모 병행</p></div>
-        <div class="connector">→</div>
-        <div class="node"><div class="t">API</div><h5>FastAPI (Docker)</h5><p>read_only_guard 미들웨어<br/>routers 5 · services/ai.py</p></div>
-        <div class="connector">→</div>
-        <div class="node"><div class="t">Data</div><h5>SQLite / TiDB</h5><p>9 테이블 · 시드 자동 생성<br/>DATABASE_URL 하나로 전환</p></div>
+<!-- ================= Lesson 03 ================= -->
+<section class="sec paper" id="l3">
+  <div class="wrap">
+    <div class="sh reveal"><span class="no" aria-hidden="true">03</span><div><p class="code">CP-103 · 맞춤 학습 Pick</p><h2>갭을 메우는 강의만 <span class="hl">골라(Pick)</span> 3단계로</h2></div></div>
+    <div class="pg note">
+      <div class="reveal">
+        <div class="cols two r">
+          <figure class="fig"><img src="docs/assets/web/pick.webp" width="1600" height="1000" loading="lazy" alt="맞춤 학습 Pick 로드맵 화면"/><figcaption>Fig. 3-1 · 맞춤 학습 Pick · 실제 서비스 화면</figcaption></figure>
+          <div class="prose">
+            <p>모든 공개 강의를 대상으로, 그 강의가 덮는 갭의 합이 클수록 점수가 높습니다. 길고 어려운 강의는 감점합니다.</p>
+            <div class="formula">점수   = Σ gap(강의 역량) × 난이도계수
+         ÷ (1 + 학습시간/40)
+난이도계수 = 입문 1.0 · 중급 0.95 · 심화 0.85
+매칭률 = min(99, round(60 + 39 × 점수/최고점))</div>
+            <p class="foot">상위 6개를 <code>picks</code>로, 입문 → 중급 → 심화 순으로 단계(<code>stages</code>)를 만듭니다. API: <code>GET /api/learn/recommend</code></p>
+          </div>
+        </div>
+        <div class="road" style="margin-top:26px">
+          <div><div class="bar" style="opacity:.45"></div><span class="lv">STAGE 1 · 입문</span><h4>기초 다지기</h4><p>단계당 최대 3강. 주수 = max(1, round(Σ시간 ÷ 6))</p></div>
+          <div><div class="bar" style="opacity:.7"></div><span class="lv">STAGE 2 · 중급</span><h4>핵심 역량 강화</h4><p>갭이 큰 역량을 직접 겨냥하는 강의 중심</p></div>
+          <div><div class="bar"></div><span class="lv">STAGE 3 · 심화</span><h4>실전·심화</h4><p>총 기간 <code>total_weeks</code> = 단계별 주수의 합</p></div>
+        </div>
       </div>
-      <div class="ext">
-        <span><i class="fa-solid fa-wand-magic-sparkles"></i> Gemini REST (generateContent · streamGenerateContent)</span>
-        <span><i class="fa-solid fa-key"></i> OAuth — Google · Naver · Kakao</span>
-        <span><i class="fa-solid fa-cloud-arrow-up"></i> GitHub Actions → Render REST API (Deploy Hook 미사용)</span>
-      </div>
+      <aside class="memo reveal"><b>면접 포인트</b>추천 식을 코드 그대로 보여 줄 수 있고, 표지 미니 진단에서 같은 식으로 직접 확인됩니다.</aside>
     </div>
+    <a class="cta" data-slide="9" href="#">▶ 발표</a>
   </div>
 </section>
 
-<section id="stack">
-  <div class="container">
-    <div class="eyebrow">Tech Stack</div>
-    <h2>기술 스택과 선택 이유</h2>
-    <div class="stack">
-      <div class="scol"><h4>Frontend</h4>
-        <li>React 19 + Vite <small>SPA · 빠른 빌드</small></li>
-        <li>Tailwind CSS v4 <small>@utility 디자인 토큰</small></li>
-        <li>손작성 SVG 차트 <small>차트 라이브러리 0 — 번들 경량화</small></li>
-        <li>Sora + Pretendard · FontAwesome <small>타이포 · 아이콘 일관성</small></li>
+<!-- ================= Lesson 04 ================= -->
+<section class="sec paper" id="l4">
+  <div class="wrap">
+    <div class="sh reveal"><span class="no" aria-hidden="true">04</span><div><p class="code">CP-104 · AI 튜터</p><h2>막히면 묻고, <span class="hl">근거 강의</span>와 함께 답을 받는다</h2></div></div>
+    <div class="pg note">
+      <div class="reveal">
+        <div class="steps">
+          <div class="step"><span class="n">STEP 1</span>질문 입력 (최대 1000자, 게스트도 가능)</div>
+          <div class="step"><span class="n">STEP 2</span>토큰·역량 태그 추출 <code>tokenize</code> · <code>extract_skills</code></div>
+          <div class="step"><span class="n">STEP 3</span>강의 코퍼스 점수화: 토큰 일치 + 3 × 역량 일치</div>
+          <div class="step"><span class="n">STEP 4</span>근거 <code>sources</code> + SSE 스트리밍 (Gemini 또는 규칙 응답)</div>
+        </div>
+        <div class="cols two r" style="margin-top:24px">
+          <figure class="fig"><img src="docs/assets/web/tutor.webp" width="1600" height="1000" loading="lazy" alt="AI 튜터 채팅 화면"/><figcaption>Fig. 4-1 · AI 튜터 · 실제 서비스 화면</figcaption></figure>
+          <div class="qa"><p class="qq"><i>Q.</i>FastAPI 인증은 어떻게 배우면 좋아요?</p><p class="aa" id="tw" data-text="‘FastAPI로 만드는 백엔드 API’ 강의의 ‘JWT 인증’ 단원이 가장 관련 있습니다. 먼저 ‘라우팅과 의존성’을 익힌 뒤 인증 단원으로 넘어가 보세요."></p><span class="src">출처 · FastAPI로 만드는 백엔드 API (FastAPI · Python · SQL)</span><p class="foot"><span class="tape">페이지 내 예시</span> 실제 응답이 아닙니다. 서비스에서는 Gemini 또는 규칙 기반 응답이 스트리밍됩니다.</p></div>
+        </div>
       </div>
-      <div class="scol"><h4>Backend</h4>
-        <li>FastAPI + SQLAlchemy 2.x <small>의존성 주입으로 권한 강제</small></li>
-        <li>PyJWT + PBKDF2-SHA256 <small>무상태 인증 · 안전 해시</small></li>
-        <li>httpx <small>Gemini REST 직접 호출 (SDK 없이)</small></li>
-        <li>SQLite / TiDB <small>URL 하나로 DB 전환</small></li>
-      </div>
-      <div class="scol"><h4>AI · Data</h4>
-        <li>Google Gemini <small>문항 · 구조화 · 튜터 스트리밍</small></li>
-        <li>규칙 기반 폴백 <small>키 없이도 같은 API 계약 유지</small></li>
-        <li>demand_stats 다차원 집계 <small>월×직무×산업×지역×역량</small></li>
-        <li>갭 기반 추천 스코어링 <small>요구수준 − 진단 점수</small></li>
-      </div>
-      <div class="scol"><h4>Infra · Tools</h4>
-        <li>Render + Netlify <small>실배포 3개 도메인</small></li>
-        <li>GitHub Actions <small>변경 영역만 검증·배포</small></li>
-        <li>pytest 9 · Playwright <small>회귀 테스트 · 실화면 캡처</small></li>
-        <li>한글 COM + PyMuPDF <small>산출물·PDF 문서 자동화</small></li>
-      </div>
+      <aside class="memo reveal"><b>면접 포인트</b>출처(<code>sources</code>)를 응답과 함께 내려 "AI가 지어낸 답"이 아님을 화면에서 확인시킵니다.</aside>
     </div>
+    <a class="cta" data-slide="3" href="#">▶ 발표</a>
   </div>
 </section>
 
-<section id="trouble" style="background:rgba(14,17,36,.5);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="container">
-    <div class="eyebrow">Troubleshooting</div>
-    <h2>기술적 문제 해결</h2>
-    <p class="lead">실제 개발·배포 과정에서 겪은 문제와 해결 과정입니다. git 이력과 코드에서 확인할 수 있습니다.</p>
-    <div class="tbl"><table>
-      <tr><th>문제</th><th>원인</th><th>해결</th></tr>
-      <tr><td>Render Docker 빌드 실패</td><td>서비스 Root Directory=backend로 설정되어 루트 Dockerfile 미발견</td><td>배포 스크립트가 서비스 설정을 API로 조회해 rootDir을 자동 교정 후 배포</td></tr>
-      <tr><td>운영 기동 실패</td><td>DATABASE_URL에 플레이스홀더·빈 값이 그대로 전달</td><td>플레이스홀더·빈 값 감지 시 SQLite로 폴백 — 환경 변수 실수에도 기동 보장</td></tr>
-      <tr><td>Deploy Hook 관리 부담</td><td>서비스별 비밀 URL의 유출·관리 비용</td><td>RENDER_API_KEY 단일 시크릿 + Render REST API로 전환 — 서비스 조회·교정·live 대기 자동화</td></tr>
-      <tr><td>모바일 드로어 위치 오류</td><td>헤더 backdrop-filter가 fixed 자식의 기준 박스를 변경</td><td>헤더 블러 제거(배경으로 투명도 보완) — 우→좌 슬라이드 정상화</td></tr>
-      <tr><td>외부 키 없는 환경</td><td>Gemini·OAuth 미설정 시 AI 기능 시연 불가</td><td>문제은행·토큰 매칭·규칙 응답 폴백을 기본 설계에 포함 — 키 없이도 전 기능 동작</td></tr>
-      <tr><td>공개 테스트 계정 위험</td><td>테스트 관리자에 쓰기 권한이 있으면 데이터 훼손 가능</td><td>admin_readonly 역할 분리 + 미들웨어에서 비-GET 요청 403 일괄 차단</td></tr>
+<!-- ================= OPS-01 ================= -->
+<section class="sec console" id="ops1">
+  <div class="wrap">
+    <div class="sh reveal"><span class="no" aria-hidden="true">A</span><div><p class="code">OPS-01 · 운영 시스템 — 모니터링</p><h2>학습 서비스를 <span class="hl" style="background-image:linear-gradient(rgba(32,214,165,.35),rgba(32,214,165,.35))">운영하는 화면</span></h2></div></div>
+    <div class="reveal">
+      <div class="status"><span>admin@cognipick</span><span>role: <b>admin</b></span><span>GET /api/admin/monitoring</span></div>
+      <figure class="fig" style="border-radius:0 0 6px 6px"><img src="docs/assets/web/admin.webp" width="1600" height="1000" loading="lazy" alt="관리자 모니터링 대시보드 화면"/><figcaption>Fig. A-1 · 관리자 모니터링 · 실제 서비스 화면(시드 데이터)</figcaption></figure>
+    </div>
+    <div class="pg note" style="margin-top:30px">
+      <div class="prose reveal">
+        <p>관리자는 회원 · 강의 · 역량 태그 · 공지를 관리하고, 일별 지표를 한 화면에서 모니터링합니다.</p>
+        <ul class="dot">
+          <li>회원: 목록·검색, 권한 변경, 삭제 <code>/api/admin/users</code></li>
+          <li>콘텐츠: 강의 등록·수정·삭제, 역량 태그, 공지(고정 공지 우선)</li>
+          <li>모니터링 KPI: 수집 건수 · 분석 성공률 · 추천 클릭률 · 수강 전환율 · 활성 사용자 · 평균 진도율 · 수료율</li>
+        </ul>
+        <p><span class="tape">30일 시드 지표</span> KPI는 <code>seed_metrics</code>가 만든 30일치 데이터이며 실측이 아닙니다.</p>
+      </div>
+      <aside class="memo reveal"><b>면접 포인트</b>"학습 플랫폼 개발"뿐 아니라 "운영 시스템"까지 만든 이유: 추천이 쌓이면 운영자가 성과를 봐야 개선할 수 있기 때문입니다.</aside>
+    </div>
+    <a class="cta" data-slide="11" href="#">▶ 발표</a>
+  </div>
+</section>
+
+<!-- ================= OPS-02 ================= -->
+<section class="sec console" id="ops2" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh reveal"><span class="no" aria-hidden="true">B</span><div><p class="code">OPS-02 · 권한 · 이중 방어</p><h2>버튼을 숨기는 데서 끝내지 않고 <span class="hl" style="background-image:linear-gradient(rgba(32,214,165,.35),rgba(32,214,165,.35))">서버가 막는다</span></h2></div></div>
+    <div class="ids reveal" id="ids"></div>
+    <div class="flow reveal">
+      <div class="step"><span class="n">① 화면(보조)</span>읽기 전용이면 쓰기 버튼 비활성 + "읽기 전용 모드" 배지</div>
+      <div class="step hot"><span class="n">② 서버(최종)</span><code>read_only_guard</code> 미들웨어가 <code>admin_readonly</code> 토큰의 비-GET <code>/api/*</code> 를 403으로 차단. 예외: <code>/api/auth/*</code> · <code>/api/tutor/*</code></div>
+      <div class="step"><span class="n">③ 안내</span>응답의 <code>detail</code> 문구를 토스트로 표시</div>
+    </div>
+    <div class="reveal">
+      <div class="status"><span>admin@cognipick</span><span>role: <b>admin_readonly</b></span><span>GET only</span><span><em>PATCH /api/admin/users/{id}/role → 403 Forbidden</em></span></div>
+      <pre class="formula" style="white-space:pre-wrap;word-break:break-all;border-radius:0 0 4px 4px;background:#070a22;color:#dfe3ff;border-color:#2a3070;border-left-color:var(--accent)">{"detail": "테스트 관리자 계정은 읽기 전용(Read-Only)입니다. 데이터 생성·수정·삭제는 실제 관리자만 할 수 있습니다.", "read_only": true}</pre>
+    </div>
+    <div class="cols two" style="margin-top:26px">
+      <figure class="fig reveal"><img src="docs/assets/web/admin_ro.webp" width="1600" height="844" loading="lazy" alt="읽기 전용 관리자 화면"/><figcaption>Fig. B-1 · 테스트 관리자(읽기 전용) · 실제 서비스 화면</figcaption></figure>
+      <figure class="fig reveal"><img src="docs/assets/web/admin_users.webp" width="1600" height="1000" loading="lazy" alt="회원 관리 화면"/><figcaption>Fig. B-2 · 회원 관리 · 실제 서비스 화면(시드 계정)</figcaption></figure>
+    </div>
+    <p class="foot reveal" style="margin-top:14px">실제 관리자(<code>admin</code>)는 서버 환경 변수 <code>ADMIN_SECRET_KEY</code>로만 진입하며, 키는 프런트 코드나 <code>VITE_*</code> 변수에 두지 않습니다.</p>
+    <a class="cta" data-slide="8" href="#">▶ 발표</a>
+  </div>
+</section>
+
+<!-- ================= OPS-03 ================= -->
+<section class="sec console" id="ops3" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh reveal"><span class="no" aria-hidden="true">C</span><div><p class="code">OPS-03 · 배포 파이프라인</p><h2>push 한 번이면 <span class="hl" style="background-image:linear-gradient(rgba(32,214,165,.35),rgba(32,214,165,.35))">바뀐 영역만</span> 검증·배포</h2></div></div>
+    <div class="tbl reveal sched"><table>
+      <tr><th>단계</th><th>동작</th><th>근거</th></tr>
+      <tr><td>1 · push</td><td><code>main</code> push (또는 수동 <code>workflow_dispatch</code>: all / api / web)</td><td><code>.github/workflows/deploy.yml</code></td></tr>
+      <tr><td>2 · 감지</td><td><code>dorny/paths-filter</code> — api: <code>backend/**</code> · <code>requirements.txt</code> · <code>Dockerfile</code> / web: <code>frontend/**</code></td><td><code>deploy.yml</code></td></tr>
+      <tr><td>3 · 검증</td><td>변경된 영역만 <code>pytest</code> / <code>npm run build</code></td><td><code>deploy.yml</code> · PR은 <code>ci.yml</code></td></tr>
+      <tr><td>4 · 배포</td><td>Render 서비스 조회 → <code>rootDir</code> 자동 교정 → 배포 트리거 → live 대기, 실패 시 빌드 로그 출력</td><td><code>.github/scripts/render-deploy.sh</code></td></tr>
     </table></div>
+    <div class="pills reveal"><span class="pill ok">시크릿 1개 · RENDER_API_KEY</span><span class="pill ok">Deploy Hook 미사용</span><span class="pill">Render Auto-Deploy Off</span><span class="pill">Netlify · netlify.toml ignore</span><span class="pill">저장소 루트 Dockerfile</span></div>
+    <a class="cta" data-slide="12" href="#">▶ 발표</a>
   </div>
 </section>
 
-<section id="team">
-  <div class="container">
-    <div class="eyebrow">Team</div>
-    <h2>팀 구성 · 역할</h2>
-    <div class="team">
-      <div class="member"><div class="role">PM · Backend</div><h4>김모란 <span class="badge">조장</span></h4><p>프로젝트 총괄 · 일정, FastAPI 구조 · 인증/권한 · API 설계, DB 모델링 · 연동, 발표</p></div>
-      <div class="member"><div class="role">Frontend · UI/UX</div><h4>박미금</h4><p>화면 설계 · 'Pick Signal' 디자인 토큰, React + Tailwind v4 구현, 레이아웃 · 반응형</p></div>
-      <div class="member"><div class="role">Data · Analysis</div><h4>이오리</h4><p>수요 데이터 체계 · 시드/집계 설계, 모니터링 지표, 분석 근거 정리</p></div>
-      <div class="member"><div class="role">AI · Infra</div><h4>홍기흥</h4><p>Gemini 연동 · 폴백 · 프롬프트, 추천/튜터 로직, Docker · GitHub Actions · 배포</p></div>
-    </div>
-    <div class="note"><i class="fa-solid fa-circle-info"></i>&nbsp; <b>정직 원칙</b> — 배포본의 수요 수치는 공공 데이터 분포를 모사한 <b>시드 데이터</b>입니다. 실제 채용공고 수집 파이프라인은 로드맵이며, 서비스·문서·발표에서 그대로 밝힙니다.</div>
+<!-- ================= Lesson 05 ================= -->
+<section class="sec paper" id="l5">
+  <div class="wrap">
+    <div class="sh reveal"><span class="no" aria-hidden="true">05</span><div><p class="code">CP-105 · 아키텍처 · 기술 선택</p><h2>하나의 <span class="hl">요청</span>이 지나가는 길</h2></div></div>
+    <figure class="fig reveal" style="padding:14px">
+      <svg viewBox="0 0 980 350" role="img" aria-label="시스템 아키텍처 다이어그램: 브라우저에서 정적 호스팅과 FastAPI, 데이터베이스, Gemini, OAuth로 이어지는 구조" style="width:100%;height:auto">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a3aff"/></marker></defs>
+        <g font-family="Pretendard Variable,Pretendard,sans-serif" font-size="13" fill="#141733">
+          <rect x="14" y="120" width="130" height="90" rx="6" fill="#fff" stroke="#4a3aff" stroke-width="1.5"/><text x="79" y="150" text-anchor="middle" font-weight="700">Browser</text><text x="79" y="170" text-anchor="middle" font-size="11" fill="#626786">React 19 SPA</text><text x="79" y="186" text-anchor="middle" font-size="11" fill="#626786">JWT Bearer</text>
+          <rect x="190" y="50" width="170" height="80" rx="6" fill="#fff" stroke="#c7c1ff" stroke-width="1.5"/><text x="275" y="84" text-anchor="middle" font-weight="700">Render Static Site</text><text x="275" y="104" text-anchor="middle" font-size="11" fill="#626786">cognipick.onrender.com</text>
+          <rect x="190" y="200" width="170" height="80" rx="6" fill="#fff" stroke="#c7c1ff" stroke-width="1.5"/><text x="275" y="234" text-anchor="middle" font-weight="700">Netlify 데모</text><text x="275" y="254" text-anchor="middle" font-size="11" fill="#626786">cognipick.netlify.app</text>
+          <rect x="410" y="24" width="310" height="250" rx="8" fill="#efeeff" stroke="#4a3aff" stroke-width="1.5" stroke-dasharray="5 4"/><text x="425" y="46" font-size="11" fill="#2e22a8" font-weight="700">FastAPI · Docker (Render Web Service)</text>
+          <rect x="428" y="58" width="274" height="38" rx="5" fill="#fff" stroke="#e5484d"/><text x="565" y="82" text-anchor="middle" font-weight="700" fill="#e5484d">read_only_guard → 403</text>
+          <rect x="428" y="106" width="274" height="62" rx="5" fill="#fff" stroke="#4a3aff"/><text x="565" y="130" text-anchor="middle" font-weight="700">routers × 5</text><text x="565" y="150" text-anchor="middle" font-size="11" fill="#626786">auth · content · demand · learn · admin</text>
+          <rect x="428" y="178" width="274" height="42" rx="5" fill="#fff" stroke="#4a3aff"/><text x="565" y="196" text-anchor="middle" font-weight="700">services</text><text x="565" y="212" text-anchor="middle" font-size="11" fill="#626786">ai.py (Gemini + 폴백) · seed.py</text>
+          <rect x="428" y="228" width="274" height="36" rx="5" fill="#fff" stroke="#4a3aff"/><text x="565" y="250" text-anchor="middle" font-size="12">security.py · JWT · PBKDF2 · require_*</text>
+          <rect x="770" y="30" width="196" height="84" rx="6" fill="#fff" stroke="#067a5c" stroke-width="1.5"/><text x="868" y="62" text-anchor="middle" font-weight="700">SQLite / TiDB Cloud</text><text x="868" y="82" text-anchor="middle" font-size="11" fill="#626786">9 tables · DATABASE_URL</text><text x="868" y="98" text-anchor="middle" font-size="11" fill="#626786">DB_SSL=true (TiDB)</text>
+          <rect x="770" y="134" width="196" height="70" rx="6" fill="#fff" stroke="#8e75b2" stroke-width="1.5"/><text x="868" y="164" text-anchor="middle" font-weight="700">Google Gemini REST</text><text x="868" y="184" text-anchor="middle" font-size="11" fill="#626786">키 없으면 규칙 폴백</text>
+          <rect x="770" y="224" width="196" height="64" rx="6" fill="#fff" stroke="#8e75b2" stroke-width="1.5"/><text x="868" y="252" text-anchor="middle" font-weight="700">OAuth 3사</text><text x="868" y="272" text-anchor="middle" font-size="11" fill="#626786">Google · Naver · Kakao</text>
+          <rect x="190" y="304" width="530" height="40" rx="6" fill="#0b0e2c"/><text x="455" y="329" text-anchor="middle" fill="#fff" font-size="12">GitHub Actions · paths-filter → test/build → render-deploy.sh (Render REST API)</text>
+        </g>
+        <g stroke="#4a3aff" stroke-width="1.8" fill="none" marker-end="url(#ar)">
+          <path d="M144 150 H170 V90 H190"/><path d="M144 180 H170 V240 H190"/><path d="M360 90 H385 V150 H410"/><path d="M360 240 H385 V200 H410"/>
+          <path d="M702 130 H736 V70 H770"/><path d="M702 190 H750 V168 H770"/><path d="M702 250 H736 V256 H770"/>
+        </g>
+        <g stroke="#626786" stroke-width="1.4" stroke-dasharray="4 4" fill="none" marker-end="url(#ar)"><path d="M455 304 V274"/><path d="M300 304 V280"/></g>
+      </svg>
+      <figcaption class="cap">Fig. 5-1 · 요청 흐름 — 프런트는 <code>VITE_API_BASE_URL</code>로 API 호출 → 미들웨어가 읽기 전용 토큰 차단 → 라우터 의존성이 역할 검증 → SQLAlchemy로 DB 접근. AI는 Gemini 우선, 실패·키 없음이면 규칙 폴백.</figcaption>
+    </figure>
+    <div class="tbl reveal" style="margin-top:28px"><table id="why"><tr><th>선택</th><th>이유</th><th>대안과 비교</th></tr></table></div>
+    <figure class="fig reveal" style="margin-top:28px;padding:14px">
+      <svg id="erd" viewBox="0 0 1000 580" role="img" aria-label="데이터베이스 ERD: 테이블 9개와 외래 키 관계" style="width:100%;height:auto"></svg>
+      <figcaption class="cap">Fig. 5-2 · ERD — <code>backend/app/models.py</code> 기준 9개 테이블. 역량 태그는 매핑 테이블 대신 <code>courses.skills</code> JSON 배열로 둬 MVP에서 조인 대신 유연성을 택했습니다.</figcaption>
+    </figure>
+    <a class="cta" data-slide="4" href="#">▶ 발표</a>
   </div>
 </section>
 
-<section id="res" style="background:rgba(14,17,36,.5);border-top:1px solid var(--line)">
-  <div class="container">
-    <div class="eyebrow">Resources</div>
-    <h2>프로젝트 자료</h2>
-    <div class="res">
-      <a class="rcard" href="https://cognipick.onrender.com" target="_blank" rel="noopener"><span class="ic"><i class="fa-solid fa-globe"></i></span><div><h5>실제 서비스</h5><p>cognipick.onrender.com — 테스트 계정 간편 로그인으로 전 기능 체험 가능</p></div></a>
-      <a class="rcard" href="https://cognipick-api.onrender.com/docs" target="_blank" rel="noopener"><span class="ic"><i class="fa-solid fa-book"></i></span><div><h5>API 문서</h5><p>FastAPI 자동 문서 — 5개 라우터 전체 엔드포인트</p></div></a>
-      <a class="rcard" href="docs/cognipick_발표자료.pptx"><span class="ic"><i class="fa-solid fa-file-powerpoint"></i></span><div><h5>발표자료 (16장)</h5><p>Skill Metro 디자인 · 발표자 노트에 대본 포함</p></div></a>
-      <a class="rcard" href="docs/presentation.md"><span class="ic"><i class="fa-solid fa-file-lines"></i></span><div><h5>발표 대본 · 구성안</h5><p>슬라이드별 핵심 메시지와 발표 스크립트</p></div></a>
-      <a class="rcard" href="docs/pdf/"><span class="ic"><i class="fa-solid fa-file-pdf"></i></span><div><h5>진행일지 · 산출물 PDF</h5><p>단계별 진행일지 5종 + 산출물 5종 (표준 문서)</p></div></a>
-      <a class="rcard" href="https://github.com/fsclass-n/cognipick" target="_blank" rel="noopener"><span class="ic"><i class="fa-brands fa-github"></i></span><div><h5>소스코드</h5><p>README에 아키텍처 · ERD · 문제 해결 · 실행 방법 정리</p></div></a>
-      <a class="rcard" href="https://cognipick.netlify.app" target="_blank" rel="noopener"><span class="ic"><i class="fa-solid fa-display"></i></span><div><h5>Netlify 데모</h5><p>cognipick.netlify.app — 프런트 데모</p></div></a>
-      <a class="rcard" href="https://github.com/fsclass-n/cognipick/actions" target="_blank" rel="noopener"><span class="ic"><i class="fa-solid fa-gears"></i></span><div><h5>CI/CD 파이프라인</h5><p>변경 영역 감지 → pytest/npm build → Render REST API 배포</p></div></a>
+<!-- ================= 화보 ================= -->
+<section class="sec paper" id="plates">
+  <div class="wrap">
+    <div class="sh reveal"><span class="no" aria-hidden="true">P</span><div><p class="code">CP-106 · 화보</p><h2>실제 서비스 화면 <span class="hl">11장</span></h2></div></div>
+    <p class="lead reveal">목업이 아니라 로컬 앱을 Playwright로 촬영한 화면입니다. 누르면 같은 자리에서 확대됩니다.</p>
+    <div class="gal reveal" id="gal"></div>
+  </div>
+</section>
+
+<!-- ================= 오답노트 ================= -->
+<section class="sec paper" id="errata">
+  <div class="wrap">
+    <div class="sh reveal"><span class="no" aria-hidden="true">E</span><div><p class="code">CP-107 · 오답노트</p><h2>틀려 본 것만 <span class="hl">정정</span>한다</h2></div></div>
+    <p class="lead reveal">실제 개발·배포에서 겪은 문제 6건입니다. git 이력과 코드에서 확인할 수 있습니다.</p>
+    <div class="err reveal" id="err"></div>
+    <a class="cta" data-slide="13" href="#">▶ 발표</a>
+  </div>
+</section>
+
+<!-- ================= 성적표 ================= -->
+<section class="sec console" id="transcript">
+  <div class="wrap">
+    <div class="sh reveal"><span class="no" aria-hidden="true">T</span><div><p class="code">CP-108 · 성적표 — 정직 보드</p><h2>이수한 것, 시드인 것, <span class="hl" style="background-image:linear-gradient(rgba(32,214,165,.35),rgba(32,214,165,.35))">아직 안 한 것</span></h2></div></div>
+    <div class="tr reveal" id="tr"></div>
+    <p class="foot">추천·진단의 정량 품질 지표는 없습니다. 회귀 테스트(pytest 9)와 화면 점검에 의존합니다.</p>
+  </div>
+</section>
+
+<!-- ================= 교수진 ================= -->
+<section class="sec paper" id="faculty">
+  <div class="wrap">
+    <div class="sh reveal"><span class="no" aria-hidden="true">F</span><div><p class="code">CP-109 · 교수진 (3조)</p><h2>네 명이 <span class="hl">나눠 맡은</span> 과목</h2></div></div>
+    <div class="fac reveal" id="fac"></div>
+  </div>
+</section>
+
+<!-- ================= 강의실 ================= -->
+<section class="sec console" id="lecture">
+  <div class="wrap">
+    <div class="sh reveal"><span class="no" aria-hidden="true">L</span><div><p class="code">LEC-01 · 강의실</p><h2>발표 · 시연 <span class="hl" style="background-image:linear-gradient(rgba(32,214,165,.35),rgba(32,214,165,.35))">영상 슬롯</span></h2></div></div>
+    <div class="mon reveal">
+      <div class="stage" id="stage"></div>
+      <div class="monbar"><span id="monl">LEC-01 · 녹화 준비 중</span><span>길이 19:20 (목표)</span></div>
+    </div>
+    <p class="foot">차시표의 시각은 <b>발표 대본(<a href="https://github.com/fsclass-n/cognipick/blob/main/docs/presentation.md" target="_blank" rel="noopener" style="border-bottom:1px solid var(--accent)">docs/presentation.md</a>) 기준 예정 시각</b>입니다. 영상은 아직 녹화되지 않았습니다.</p>
+    <ol class="roll reveal" id="roll"></ol>
+  </div>
+</section>
+
+<!-- ================= 수료증 ================= -->
+<section class="sec paper" id="cert">
+  <div class="wrap">
+    <div class="cert reveal">
+      <h2>수 료 증</h2><p class="en">CERTIFICATE OF COMPLETION</p>
+      <p class="who">cognipick 과정의 모든 차시를 수강하였기에 아래 자료를 수여합니다.</p>
+      <div class="docs" id="docs"></div>
+      <svg class="seal" viewBox="0 0 96 96" role="img" aria-label="cognipick 직인"><path d="M52 6c22 2 38 16 38 38 0 24-16 44-42 44C24 88 6 70 6 48 6 26 28 4 52 6Z" fill="none" stroke="#e5484d" stroke-width="3"/><path d="M58 32a18 18 0 1 0 0 32" fill="none" stroke="#e5484d" stroke-width="6" stroke-linecap="round"/><circle cx="66" cy="48" r="6" fill="#e5484d"/><text x="48" y="80" text-anchor="middle" font-size="9" fill="#e5484d" font-weight="700" font-family="monospace">COGNIPICK 3조</text></svg>
+      <p class="joke">수강료 0원 · 재수강 환영합니다.</p>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="container">
-    <div>© 2026 cognipick · 3조 (김모란 · 박미금 · 이오리 · 홍기흥)<br/>[K-Digital] 심화_생성형 AI와 AWS 클라우드를 활용한 풀스택 &amp; 자동화 실무 개발 Final-Project</div>
-    <div>
-      <a href="https://cognipick.onrender.com" target="_blank" rel="noopener">서비스</a> ·
-      <a href="https://cognipick-api.onrender.com/docs" target="_blank" rel="noopener">API</a> ·
-      <a href="https://github.com/fsclass-n/cognipick" target="_blank" rel="noopener">GitHub</a>
-    </div>
+</main>
+
+<footer class="colo">
+  <div class="wrap">
+    <div><b>cognipick</b> — 기업이 찾는 역량을 데이터로 Pick</div>
+    <div>발행 2026 · 지은이 3조(김모란 · 박미금 · 이오리 · 홍기흥) · [K-Digital] 심화_생성형 AI와 AWS 클라우드를 활용한 풀스택 &amp; 자동화 실무 개발 Final-Project</div>
+    <div>데이터 출처 계획: AI Hub · 공공데이터포털 · 고용24 — 현재 서비스의 수요·지표 수치는 분포를 흉내 낸 <b>시드 데이터</b>이며, 실제 수집은 로드맵입니다. 서비스 사진은 Unsplash License(출처: <a href="https://cognipick.onrender.com/info/data-sources" target="_blank" rel="noopener">/info/data-sources</a>).</div>
+    <div>© 2026 cognipick · <a href="https://github.com/fsclass-n/cognipick" target="_blank" rel="noopener">GitHub</a> · <a href="docs/portfolio-prompt.md">제작 프롬프트</a></div>
   </div>
 </footer>
 
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GH='https://github.com/fsclass-n/cognipick';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pyRound=x=>{const r=Math.round(x);return Math.abs(x%1)===.5&&r%2!==0?r-1:r}; // 파이썬 round(): 반올림 시 .5는 짝수로
+const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+// 출처: backend/app/services/catalog_data.py (커밋 3d1352a) — JOBS · QUESTIONS · COURSES 를 코드에서 직접 추출
+const JOBS={"데이터 분석가":{"SQL":95,"Python":85,"데이터 시각화":80,"통계":70,"머신러닝":45,"커뮤니케이션":55},"AI/ML 엔지니어":{"Python":95,"머신러닝":90,"딥러닝":80,"LLM/프롬프트":75,"MLOps":55,"Docker":45,"통계":50},"백엔드 개발자":{"Python":70,"FastAPI":65,"SQL":80,"Docker":70,"AWS":65,"CI/CD":55,"Git 협업":60},"프런트엔드 개발자":{"React":95,"TypeScript":85,"Git 협업":55,"데이터 시각화":35,"커뮤니케이션":45},"클라우드/DevOps":{"AWS":95,"Docker":90,"Kubernetes":75,"CI/CD":85,"Python":40,"Git 협업":50},"데이터 엔지니어":{"SQL":90,"Python":80,"데이터 파이프라인":90,"AWS":65,"Docker":45}};
+const QUESTIONS={"Python":{"q":"리스트 [1,2,3]에서 각 원소를 제곱한 새 리스트를 만드는 가장 파이썬다운 방법은?","opts":["[x*x for x in a]","for문 + append만 가능","a.square()","map 없이는 불가능"],"ans":0},"SQL":{"q":"고객별 주문 수를 구하되 주문이 없는 고객도 0으로 포함하려면?","opts":["INNER JOIN + GROUP BY","LEFT JOIN + GROUP BY + COUNT(주문.id)","UNION ALL","WHERE 주문.id IS NOT NULL"],"ans":1},"데이터 시각화":{"q":"시간에 따른 연속적인 추세를 보여주기에 가장 적합한 차트는?","opts":["원형 차트","꺾은선 차트","트리맵","워드클라우드"],"ans":1},"통계":{"q":"p-value가 0.03일 때 올바른 해석은?","opts":["귀무가설이 참일 확률이 3%","귀무가설이 참일 때 이 정도 결과가 나올 확률이 3%","효과 크기가 3%","실험이 3% 실패"],"ans":1},"머신러닝":{"q":"과적합(overfitting)을 줄이는 방법이 아닌 것은?","opts":["정규화","교차검증","학습 데이터 늘리기","모델 복잡도 무한정 높이기"],"ans":3},"딥러닝":{"q":"역전파(backpropagation)의 역할은?","opts":["입력 데이터 정규화","손실의 기울기를 계산해 가중치 갱신","활성화 함수 선택","배치 크기 조정"],"ans":1},"LLM/프롬프트":{"q":"RAG의 핵심 목적은?","opts":["모델을 처음부터 재학습","외부 지식을 검색해 답변 근거로 제공","토큰 수를 늘리는 것","이미지 생성"],"ans":1},"MLOps":{"q":"모델 드리프트(drift) 대응으로 가장 적절한 것은?","opts":["모니터링 후 재학습 트리거","한 번 배포 후 방치","서버 증설","로그 삭제"],"ans":0},"FastAPI":{"q":"FastAPI에서 요청 본문 검증에 기본으로 쓰이는 라이브러리는?","opts":["Marshmallow","Pydantic","Cerberus","attrs"],"ans":1},"React":{"q":"컴포넌트 마운트 시 한 번만 실행하려는 effect의 의존성 배열은?","opts":["생략","[]","[state]","null"],"ans":1},"TypeScript":{"q":"값이 string 또는 number임을 표현하는 타입은?","opts":["string & number","string | number","string + number","any<string>"],"ans":1},"Docker":{"q":"컨테이너와 호스트의 포트를 연결하는 옵션은?","opts":["-v","-p","-e","--rm"],"ans":1},"Kubernetes":{"q":"파드를 외부에서 안정적으로 접근하게 하는 리소스는?","opts":["ConfigMap","Service","Namespace","Secret"],"ans":1},"AWS":{"q":"정적 파일 저장에 가장 적합한 AWS 서비스는?","opts":["EC2","S3","SQS","Lambda"],"ans":1},"CI/CD":{"q":"CI 단계에서 가장 먼저 자동화하기 좋은 것은?","opts":["수동 배포","빌드와 테스트","회의록 작성","서버 재시작"],"ans":1},"데이터 파이프라인":{"q":"Airflow에서 작업 간 의존 관계를 표현하는 개념은?","opts":["DAG","Pod","Bucket","Index"],"ans":0},"Git 협업":{"q":"원격 브랜치의 최신 변경을 로컬에 병합 없이 가져오는 명령은?","opts":["git push","git fetch","git reset","git stash"],"ans":1},"커뮤니케이션":{"q":"기술 이슈를 비개발 직군에게 설명할 때 가장 효과적인 방법은?","opts":["전문 용어 위주로 상세히","비즈니스 영향과 선택지를 먼저 제시","문서 링크만 전달","설명을 생략"],"ans":1}};
+const COURSES=[{"title":"실전 SQL로 배우는 데이터 분석 첫걸음","inst":"정하윤","level":"입문","hours":12,"skills":["SQL","데이터 시각화"]},{"title":"파이썬 기초부터 자동화까지","inst":"오세준","level":"입문","hours":14,"skills":["Python","Git 협업"]},{"title":"데이터 시각화 스토리텔링","inst":"한서연","level":"중급","hours":8,"skills":["데이터 시각화","커뮤니케이션"]},{"title":"현업 통계: 가설검정과 A/B 테스트","inst":"윤도현","level":"중급","hours":10,"skills":["통계","SQL"]},{"title":"머신러닝 핵심 알고리즘 with scikit-learn","inst":"김태오","level":"중급","hours":18,"skills":["머신러닝","Python","통계"]},{"title":"PyTorch 딥러닝 입문부터 실전까지","inst":"박지안","level":"심화","hours":24,"skills":["딥러닝","Python"]},{"title":"LLM 서비스 개발: 프롬프트·RAG·에이전트","inst":"이도윤","level":"심화","hours":16,"skills":["LLM/프롬프트","Python"]},{"title":"MLOps 파이프라인 구축 실무","inst":"최민재","level":"심화","hours":20,"skills":["MLOps","Docker","CI/CD"]},{"title":"FastAPI로 만드는 백엔드 API","inst":"강현우","level":"중급","hours":12,"skills":["FastAPI","Python","SQL"]},{"title":"Docker & 컨테이너 실무 가이드","inst":"서지호","level":"입문","hours":9,"skills":["Docker","CI/CD"]},{"title":"AWS 클라우드 아키텍처 입문","inst":"조은비","level":"입문","hours":15,"skills":["AWS","Docker"]},{"title":"Kubernetes 운영 마스터클래스","inst":"임성민","level":"심화","hours":22,"skills":["Kubernetes","Docker","AWS"]},{"title":"GitHub Actions로 시작하는 CI/CD","inst":"배수아","level":"중급","hours":7,"skills":["CI/CD","Git 협업"]},{"title":"React 19 실전 프로젝트","inst":"문재이","level":"중급","hours":20,"skills":["React","TypeScript"]},{"title":"TypeScript 완전 정복","inst":"류하준","level":"중급","hours":11,"skills":["TypeScript","React"]},{"title":"Airflow·Spark 데이터 파이프라인","inst":"남궁현","level":"심화","hours":21,"skills":["데이터 파이프라인","SQL","Python"]},{"title":"팀 프로젝트를 위한 Git·코드 리뷰 문화","inst":"고유진","level":"입문","hours":5,"skills":["Git 협업","커뮤니케이션"]},{"title":"직무 면접 커뮤니케이션 부트캠프","inst":"신다은","level":"입문","hours":6,"skills":["커뮤니케이션"]}];
+const LESSONS=[
+ {id:'cover',cd:'CP-100',t:'표지 · 미니 진단'},{id:'intro',cd:'머리말',t:'왜 만들었나'},
+ {id:'l1',cd:'CP-101',t:'기업 수요 분석'},{id:'l2',cd:'CP-102',t:'AI 역량 진단'},{id:'l3',cd:'CP-103',t:'맞춤 학습 Pick'},{id:'l4',cd:'CP-104',t:'AI 튜터'},
+ {id:'ops1',cd:'OPS-01',t:'관리자 · 모니터링'},{id:'ops2',cd:'OPS-02',t:'권한 · 이중 방어'},{id:'ops3',cd:'OPS-03',t:'배포 파이프라인'},
+ {id:'l5',cd:'CP-105',t:'아키텍처 · 기술'},{id:'plates',cd:'CP-106',t:'화보'},{id:'errata',cd:'CP-107',t:'오답노트'},
+ {id:'transcript',cd:'CP-108',t:'성적표'},{id:'faculty',cd:'CP-109',t:'교수진'},{id:'lecture',cd:'LEC-01',t:'강의실'},{id:'cert',cd:'수료',t:'수료증'}];
+const MENU=[['l1','CP-101','수요'],['l2','CP-102','진단'],['l3','CP-103','Pick'],['l4','CP-104','튜터'],['ops1','OPS','운영'],['l5','CP-105','기술'],['faculty','CP-109','팀'],['cert','수료','자료']];
+const SLIDES=[[0,11,'표지'],[40,29,'왜 만들었나: 학습과 채용 사이의 단절'],[110,48,'솔루션: 세 가지 핵심 기능 + 운영 시스템'],[180,67,'전체 시스템 아키텍처'],[270,87,'기술 선택의 근거 (Why)'],[345,107,'핵심 기술 ① 수요 데이터 파이프라인'],[435,128,'핵심 기술 ② 갭 분석과 추천 알고리즘'],[525,148,'인증·보안과 로그인 UX'],[595,168,'핵심 유저 플로우: 진단에서 Pick까지'],[675,186,'반응형 UI/UX와 디자인 시스템'],[745,206,'관리자 백오피스와 권한 제어(RBAC)'],[815,225,'DevOps: GitHub Actions 조건부 배포'],[895,245,'트러블슈팅: 실제로 부딪힌 문제 3가지'],[1005,264,'산출물과 협업 체계'],[1055,285,'회고와 다음 단계'],[1115,304,'Q&A · 라이브 데모 안내']];
+const VIDEOS=[{id:'talk',code:'LEC-01',title:'발표 · 시연 본편',status:'planned',src:'',poster:'docs/assets/web/home.webp',track:'',duration:'19:20 (목표)'}];
+const ROLES=[
+ {k:'learner',n:'학생증',t:'LEARNER',c:'#4a3aff',i:'fa-user-graduate',d:'강의 수강 · 진단 · 추천 · 튜터'},
+ {k:'company',n:'기업 연수증',t:'COMPANY',c:'#2e22a8',i:'fa-building',d:'학습자 기능 + 수요 게시글 등록 · AI 구조화'},
+ {k:'admin',n:'교직원증',t:'ADMIN',c:'#067a5c',i:'fa-key',d:'ADMIN_SECRET_KEY 서버 검증 · 전체 CRUD',tag:'KEY ONLY'},
+ {k:'admin_readonly',n:'참관증',t:'ADMIN_READONLY',c:'#626786',i:'fa-eye',d:'관리자 화면 조회 · 쓰기 요청은 서버 403',tag:'READ ONLY'}];
+const WHY=[
+ ['FastAPI + Pydantic','의존성 주입으로 <code>require_admin</code> 같은 권한 가드를 라우터마다 선언, <code>/docs</code> 자동 문서','Flask: 검증·문서를 직접 구성 / Django: 이 규모엔 과함'],
+ ['SQLAlchemy + SQLite/TiDB','<code>DATABASE_URL</code> 하나로 로컬·테스트(SQLite)와 운영(TiDB) 전환','ORM 없이 드라이버 직접 사용: 방언별 SQL 분기 필요'],
+ ['Gemini REST + 규칙 폴백','SDK 없이 httpx로 호출, 키가 없거나 실패해도 같은 응답 계약 유지','LLM 단독: 키·장애에 서비스가 종속'],
+ ['직접 그린 SVG 차트','차트 라이브러리 의존성 0, 막대·레이더·워드클라우드를 서비스 톤에 맞게 구현','Recharts·Chart.js: 편하지만 번들·스타일 제약'],
+ ['Render REST API 배포','시크릿 1개로 서비스 조회·rootDir 교정·배포·live 대기까지 스크립트화','Deploy Hook: 서비스별 비밀 URL 관리 부담']];
+const TABLES=[
+ {n:'users',x:20,y:20,c:['id PK','email UK','role','provider','password_hash','target_job']},
+ {n:'enrollments',x:400,y:20,c:['id PK','user_id FK','course_id FK','progress']},
+ {n:'courses',x:780,y:20,c:['id PK','title','level','hours','skills JSON','curriculum JSON']},
+ {n:'diagnoses',x:20,y:220,c:['id PK','user_id FK','job','scores JSON']},
+ {n:'demand_posts',x:400,y:220,c:['id PK','user_id FK','job','requirements','structured JSON']},
+ {n:'skills',x:780,y:220,c:['id PK','name UK','category'],solo:1},
+ {n:'demand_stats',x:20,y:380,c:['month','job','industry','region','skill','count'],solo:1},
+ {n:'notices',x:400,y:380,c:['id PK','title','body','pinned'],solo:1},
+ {n:'daily_metrics',x:780,y:380,c:['day UK','active_users','collected','analysis_ok','reco_clicks','avg_progress'],solo:1}];
+const GALLERY=[['home','메인',0],['demand','기업 수요 분석',0],['diagnosis','AI 역량 진단',0],['pick','맞춤 학습 Pick',0],['tutor','AI 튜터',0],['admin','관리자 모니터링',0],['admin_ro','읽기 전용 관리자',0],['admin_users','회원 관리',0],['login','로그인',0],['m_home','모바일 메인',1],['m_drawer','모바일 드로어',1]];
+const TROUBLES=[
+ ['Render 빌드가 Dockerfile을 못 찾는다','서비스 Root Directory가 <code>backend</code>로 설정돼 저장소 루트의 Dockerfile이 보이지 않음','<code>render-deploy.sh</code>가 서비스 설정을 API로 조회해 <code>rootDir</code>을 자동 교정한 뒤 배포'],
+ ['운영 서버가 기동 실패한다','<code>DATABASE_URL</code>에 플레이스홀더·빈 값이 그대로 전달됨','플레이스홀더·빈 값을 감지하면 SQLite로 폴백해 기동 보장'],
+ ['Deploy Hook URL 관리가 부담스럽다','서비스별 비밀 URL을 따로 관리·유출 위험','<code>RENDER_API_KEY</code> 단일 시크릿 + REST API로 전환, Render Auto-Deploy는 Off'],
+ ['Tailwind v4에서 사용자 클래스를 @apply 못 한다','v4는 <code>@layer components</code> 클래스를 <code>@apply</code> 대상으로 보지 않음','재사용 클래스를 <code>@utility</code>로 다시 정의 (<code>index.css</code>)'],
+ ['모바일 드로어가 헤더 안쪽에 붙는다','헤더의 <code>backdrop-filter</code>가 <code>fixed</code> 자식의 기준 박스를 바꿈','헤더 블러를 제거하고 배경 투명도로 대체해 우→좌 슬라이드 정상화'],
+ ['하위 경로 새로고침이 404다','정적 호스팅에는 <code>/courses</code> 같은 경로의 실제 파일이 없음','Netlify redirects · nginx <code>try_files</code> · Render Rewrite <code>/* → /index.html</code>']];
+const TRANSCRIPT=[
+ ['p','이수','P',['이메일 가입·로그인 (JWT · PBKDF2-SHA256)','OAuth 3사 흐름 (키 등록 시 실연동)','4역할 권한 + 읽기 전용 미들웨어','기업 수요 분석 대시보드 · 수요 등록','AI 진단 · 갭 · 준비도','Pick 추천 · 3단계 로드맵','AI 튜터 (SSE + 출처)','관리자 CRUD · 모니터링 화면','변경 영역 자동 배포 (REST API)','pytest 9개 통과']],
+ ['s','시드','S',['수요 통계 (월×직무×산업×지역×역량)','모니터링 KPI 30일 지표','강의 18 · 역량 18 · 공지 (샘플 콘텐츠)']],
+ ['x','수강 예정','—',['실제 채용공고·공공 API 수집 파이프라인','TiDB 실연결 · Alembic 마이그레이션','추천·진단 정량 평가셋','발표·시연 영상 녹화','Gemini · OAuth 키 등록 후 실연동 점검']]];
+const TEAM=[
+ ['김','김모란','PM · 백엔드','CP-201','FastAPI 구조 · 인증/권한 · API · DB 모델링 · 총괄과 발표',['조장','발표']],
+ ['박','박미금','프런트엔드 · UI/UX','CP-202','Pick Signal 디자인 토큰 · React + Tailwind v4 구현 · 반응형 · 레이아웃',[]],
+ ['이','이오리','데이터 수집 · 분석','CP-203','수요 데이터 체계 · 시드·집계 설계 · 모니터링 지표 · 분석 근거',[]],
+ ['홍','홍기흥','AI · 인프라','CP-204','Gemini 연동·폴백 · 추천/튜터 로직 · Docker · GitHub Actions · Render 배포',[]]];
+const DOCS=[
+ ['서비스','https://cognipick.onrender.com','cognipick.onrender.com · 테스트 계정 간편 로그인'],
+ ['API 문서',"https://cognipick-api.onrender.com/docs",'FastAPI 자동 문서 (Render 무료 플랜은 첫 요청이 느릴 수 있음)'],
+ ['Netlify 데모','https://cognipick.netlify.app','cognipick.netlify.app'],
+ ['발표자료','docs/cognipick_발표자료.pptx','PPTX · 16장 · 발표자 노트에 대본 포함'],
+ ['발표 대본',GH+'/blob/main/docs/presentation.md','장별 누적 시각 · 스크립트'],
+ ['산출물 5종',GH+'/tree/main/docs/산출물','기획분석 · 설계 · 구현 · 배포 · 피드백 (hwpx)'],
+ ['진행일지 5종',GH+'/tree/main/docs','프로젝트_진행일지_1~5단계 (hwpx)'],
+ ['PDF 10개',GH+'/tree/main/docs/pdf','진행일지 5 + 산출물 5'],
+ ['소스코드',GH,'README · 아키텍처 · ERD · 문제 해결 · 실행 방법'],
+ ['CI/CD',GH+'/actions','ci.yml · deploy.yml']];
+
+/* ---------- nav / drawer / toc ---------- */
+$('#nav').innerHTML=MENU.map(([id,cd,l])=>`<a href="#${id}"><small>${cd}</small>${l}</a>`).join('');
+$('#dnav').innerHTML=MENU.map(([id,cd,l])=>`<a href="#${id}">${l}<small>${cd}</small></a>`).join('');
+$('#dtoc').innerHTML=LESSONS.map(l=>`<a href="#${l.id}" data-d="${l.id}"><span>${l.t}</span><small>${l.cd}</small></a>`).join('');
+$('#toc').innerHTML=LESSONS.map(l=>`<li><a href="#${l.id}" data-toc="${l.id}"><span class="ck" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span><span class="cd">${l.cd}</span>${l.t}</span></a></li>`).join('');
+const drawer=$('#drawer'),ov=$('#ov'),burger=$('#burger');
+const setDrawer=on=>{drawer.classList.toggle('on',on);ov.classList.toggle('on',on);burger.classList.toggle('x',on);burger.setAttribute('aria-expanded',on);burger.setAttribute('aria-label',on?'메뉴 닫기':'메뉴 열기');drawer.setAttribute('aria-hidden',!on);if(on)$('#dclose').focus()};
+burger.onclick=()=>setDrawer(!drawer.classList.contains('on'));
+$('#dclose').onclick=()=>setDrawer(false);ov.onclick=()=>setDrawer(false);$('#mopen').onclick=()=>setDrawer(true);
+$$('#drawer a').forEach(a=>a.addEventListener('click',()=>setDrawer(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setDrawer(false)});
+
+const secs=LESSONS.map(l=>document.getElementById(l.id)),tocA=LESSONS.map(l=>$(`[data-toc="${l.id}"]`));
+let ticking=false;
+function progress(){
+  ticking=false;
+  const h=document.documentElement,max=h.scrollHeight-innerHeight,p=max>0?Math.min(1,scrollY/max):0;
+  const pct=Math.round(p*100)+'%';
+  $('#bar').style.width=pct;$('#pfill').style.width=pct;$('#mfill').style.width=pct;$('#ppct').textContent=pct;$('#mpct').textContent=pct;
+  let cur=0;
+  secs.forEach((s,i)=>{
+    const done=p>.995||s.getBoundingClientRect().top<innerHeight*.6;
+    if(done)cur=i;
+    tocA[i].parentElement.classList.toggle('done',done);
+  });
+  tocA.forEach((a,i)=>i===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(progress)}},{passive:true});
+addEventListener('resize',progress);
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+
+/* ---------- 미니 진단 (backend/app/routers/learn.py · demand.py 공식 근사) ---------- */
+const LV_PEN={'입문':1,'중급':.95,'심화':.85};
+let qjob='데이터 분석가';
+const topSkills=job=>Object.entries(JOBS[job]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]);
+const required=job=>{const w=JOBS[job],m=Math.max(...Object.values(w));return Object.fromEntries(Object.entries(w).map(([s,v])=>[s,pyRound(55+40*v/m)]))};
+function diagnose(job,answers){ // answers: {skill:{choice,conf}}
+  const req=required(job),scores={};
+  for(const [s,a] of Object.entries(answers))scores[s]=(a.choice===QUESTIONS[s].ans?60:0)+a.conf*8;
+  const gaps=Object.entries(req).map(([s,r])=>{const sc=scores[s]??20;return{skill:s,required:r,score:sc,gap:Math.max(0,r-sc)}}).sort((a,b)=>b.gap-a.gap);
+  const overall=pyRound(gaps.reduce((t,g)=>t+g.score,0)/gaps.length);
+  const ready=pyRound(gaps.reduce((t,g)=>t+Math.min(g.score,g.required),0)/(gaps.reduce((t,g)=>t+g.required,0)||1)*100);
+  return{gaps,overall,ready};
+}
+function recommend(gaps){
+  const gb=Object.fromEntries(gaps.map(g=>[g.skill,g.gap]));
+  const sc=[];
+  for(const c of COURSES){
+    const cover=c.skills.reduce((t,s)=>t+(gb[s]||0),0);
+    if(cover<=0)continue;
+    sc.push([cover*LV_PEN[c.level]/(1+c.hours/40),c,c.skills.filter(s=>(gb[s]||0)>0)]);
+  }
+  sc.sort((a,b)=>b[0]-a[0]);
+  const top=sc.length?sc[0][0]:1;
+  return sc.slice(0,3).map(([s,c,cl])=>({title:c.title,level:c.level,hours:c.hours,match:Math.min(99,pyRound(60+39*s/top)),reason:`${cl.join(', ')} 갭을 ${cl.reduce((t,x)=>t+gb[x],0)}pt 줄여줍니다`}));
+}
+function renderJobs(){
+  $('#qjobs').innerHTML=Object.keys(JOBS).map(j=>`<button type="button" class="chip" aria-pressed="${j===qjob}" data-j="${esc(j)}">${esc(j)}</button>`).join('');
+  $$('#qjobs .chip').forEach(b=>b.onclick=()=>{qjob=b.dataset.j;renderJobs();renderQ();$('#qres').hidden=true});
+}
+function renderQ(){
+  $('#qlist').innerHTML=topSkills(qjob).map((s,i)=>{const q=QUESTIONS[s];return`<fieldset class="q"><legend><small>Q${i+1} · ${esc(s)}</small>${esc(q.q)}</legend>${q.opts.map((o,k)=>`<label><input type="radio" name="q${i}" value="${k}" /><span>${esc(o)}</span></label>`).join('')}<div class="conf"><label for="c${i}" style="padding:0">자신감</label><input type="range" id="c${i}" min="1" max="5" value="3" /><output for="c${i}">3</output></div></fieldset>`}).join('');
+  $$('#qlist input[type=range]').forEach(r=>r.oninput=()=>r.nextElementSibling.textContent=r.value);
+}
+function bars(gaps){
+  const rows=gaps.length,h=rows*24+8;
+  return`<svg viewBox="0 0 430 ${h}" role="img" aria-label="역량별 내 점수와 요구 수준의 갭" style="width:100%;height:auto">`+gaps.map((g,i)=>{
+    const y=i*24+4,sw=g.score*2.1,rw=g.required*2.1;
+    return`<g><text x="0" y="${y+13}" font-size="11" fill="#141733">${esc(g.skill)}</text><rect x="104" y="${y+3}" width="${rw}" height="12" fill="#e2e5f2" rx="2"/><rect x="104" y="${y+3}" width="${Math.min(sw,rw)}" height="12" fill="#4a3aff" rx="2"/>${g.gap>0?`<rect x="${104+sw}" y="${y+3}" width="${rw-sw}" height="12" fill="#e5484d" opacity=".35" rx="2"/>`:''}<line x1="${104+rw}" x2="${104+rw}" y1="${y}" y2="${y+18}" stroke="#0b0e2c" stroke-width="1.5"/><text x="${104+rw+6}" y="${y+13}" font-size="10" fill="#626786" class="tab">${g.score}/${g.required}${g.gap?` · 갭 ${g.gap}`:''}</text></g>`}).join('')+'</svg>';
+}
+$('#qgo').onclick=()=>{
+  const ans={};
+  topSkills(qjob).forEach((s,i)=>{const r=$(`input[name=q${i}]:checked`);ans[s]={choice:r?+r.value:-1,conf:+$('#c'+i).value}});
+  const d=diagnose(qjob,ans),recs=recommend(d.gaps);
+  $('#qres').innerHTML=`<div class="big"><span>준비도</span><b class="tab">${d.ready}%</b><span class="tab" style="font-size:13px;color:var(--muted)">평균 점수 ${d.overall}</span></div>
+  <div class="legend"><span><i style="background:#4a3aff"></i>내 점수</span><span><i style="background:#e5484d;opacity:.35"></i>갭</span><span><i style="background:#0b0e2c"></i>요구 수준</span></div>${bars(d.gaps)}
+  <h3 style="font-size:15px;margin:14px 0 2px">추천 강의 3개</h3><ul class="picks">${recs.map(r=>`<li><span class="mt tab">${r.match}%</span><span><b>${esc(r.title)}</b><small>${esc(r.level)} · ${r.hours}시간 · ${esc(r.reason)}</small></span></li>`).join('')||'<li>갭이 없어 추천할 강의가 없습니다.</li>'}</ul>`;
+  $('#qres').hidden=false;$('#qres').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
+};
+renderJobs();renderQ();
+
+/* ---------- Lesson 01 막대 ---------- */
+let dj='데이터 분석가';
+function renderDemand(){
+  $('#djobs').innerHTML=Object.keys(JOBS).map(j=>`<button type="button" class="chip" aria-pressed="${j===dj}" data-j="${esc(j)}">${esc(j)}</button>`).join('');
+  $$('#djobs .chip').forEach(b=>b.onclick=()=>{dj=b.dataset.j;renderDemand()});
+  const e=Object.entries(JOBS[dj]).sort((a,b)=>b[1]-a[1]),m=Math.max(...e.map(x=>x[1]));
+  $('#dsvg').setAttribute('viewBox',`0 0 380 ${e.length*26+6}`);
+  $('#dsvg').innerHTML=e.map(([s,v],i)=>`<text x="0" y="${i*26+17}" font-size="11.5" fill="#141733">${esc(s)}</text><rect x="104" y="${i*26+5}" width="${v/m*230}" height="16" rx="3" fill="${i===0?'#4a3aff':'#a59bff'}"/><text x="${104+v/m*230+6}" y="${i*26+18}" font-size="10.5" fill="#626786" class="tab">${v}</text>`).join('');
+}
+renderDemand();
+
+/* ---------- 튜터 타자 데모 ---------- */
+(()=>{const el=$('#tw'),txt=el.dataset.text;
+  if(reduce){el.textContent=txt;return}
+  const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();let i=0;const t=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(t)},28)}},{threshold:.4});o.observe(el);
+})();
+
+/* ---------- 권한 카드 · 기술 표 · ERD ---------- */
+$('#ids').innerHTML=ROLES.map((r,i)=>`<div class="idc" style="--c:${r.c}"><div class="pic"><i class="fa-solid ${r.i}" aria-hidden="true"></i></div><div class="t">CP-ID-0${i+1} · ${r.t}</div><h4>${r.n}</h4><p>${r.d}</p>${r.tag?`<span class="tag">${r.tag}</span>`:''}</div>`).join('');
+$('#why').insertAdjacentHTML('beforeend',WHY.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join(''));
+(()=>{
+  const W=200,H=26,R=20;let s=`<defs><marker id="ea" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4a3aff"/></marker></defs>`;
+  s+=`<g fill="none" stroke="#4a3aff" stroke-width="1.6" marker-end="url(#ea)"><path d="M220 56H310V76H400"/><path d="M780 56H690V96H600"/><path d="M80 166V220"/><path d="M180 166V206H500V220"/></g>`;
+  s+=TABLES.map(t=>{const h=H+t.c.length*R;return`<g><rect x="${t.x}" y="${t.y}" width="${W}" height="${h}" rx="5" fill="#fff" stroke="${t.solo?'#b9bdd6':'#4a3aff'}" stroke-width="1.5" ${t.solo?'stroke-dasharray="5 4"':''}/><rect x="${t.x}" y="${t.y}" width="${W}" height="${H}" rx="5" fill="${t.solo?'#efeee6':'#4a3aff'}"/><text x="${t.x+12}" y="${t.y+18}" font-size="13" font-weight="700" fill="${t.solo?'#141733':'#fff'}" font-family="JetBrains Mono,monospace">${t.n}</text>${t.c.map((c,i)=>`<text x="${t.x+12}" y="${t.y+H+i*R+14}" font-size="11.5" fill="${/FK/.test(c)?'#4a3aff':'#141733'}" font-weight="${/PK|FK|UK/.test(c)?700:400}" font-family="JetBrains Mono,monospace">${c}</text>`).join('')}</g>`}).join('');
+  s+=`<text x="20" y="568" font-size="11" fill="#626786">점선 테이블 = 외래 키 없이 집계·참조용으로 쓰는 독립 테이블</text>`;
+  $('#erd').innerHTML=s;
+})();
+
+/* ---------- 화보 ---------- */
+$('#gal').innerHTML=GALLERY.map(([f,n,m],i)=>`<button type="button" class="fig${m?' m':''}" aria-expanded="false" aria-label="${n} 화면 확대/축소"><img src="docs/assets/web/${f}.webp" width="${m?585:1600}" height="${m?1266:(f==='admin_ro'?844:1000)}" loading="lazy" alt="${n} 화면"/><span class="cap">Fig. 6-${i+1} · ${n} · 실제 서비스 화면 · 시드 데이터</span></button>`).join('');
+$$('#gal .fig').forEach(b=>b.onclick=()=>{const o=!b.classList.contains('open');$$('#gal .fig').forEach(x=>{x.classList.remove('open');x.setAttribute('aria-expanded','false')});if(o){b.classList.add('open');b.setAttribute('aria-expanded','true');b.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}});
+
+/* ---------- 오답노트 · 성적표 · 교수진 · 수료증 ---------- */
+$('#err').innerHTML=TROUBLES.map((t,i)=>`<article class="er"><span class="score" aria-hidden="true">−1</span><span class="no">ERR-0${i+1}</span><h3>${t[0]}</h3><p><b>원인</b>${t[1]}</p><p class="fix"><b>✓ 정정</b>${t[2]}</p></article>`).join('');
+$('#tr').innerHTML=TRANSCRIPT.map(([c,t,g,items])=>`<div class="col ${c}"><h3>${t}<i>${g}</i></h3><ul>${items.map(x=>`<li><span>${x}</span></li>`).join('')}</ul></div>`).join('');
+$('#fac').innerHTML=TEAM.map(([a,n,r,c,d,b])=>`<article class="prof">${b.length?`<div class="bd">${b.map(x=>`<span>${x}</span>`).join('')}</div>`:''}<div class="av" aria-hidden="true">${a}</div><span class="cd">${c}</span><h3>${n}</h3><p class="rl">${r}</p><p>${d}</p></article>`).join('');
+$('#docs').innerHTML=DOCS.map(([k,u,d])=>{const ext=/^https?:/.test(u);return`<a href="${u}"${ext?' target="_blank" rel="noopener"':''}><span class="k">${k}</span><span class="v">${u.replace(/^https?:\/\//,'').replace(/^docs\//,'docs/')}<small>${d}</small></span></a>`}).join('');
+
+/* ---------- 강의실 ---------- */
+const V=VIDEOS[0];
+function slateHTML(){return`<div class="slate"><span class="rec">● REC STANDBY</span><h3>${V.code} · 녹화 준비 중</h3><p>발표·시연 영상은 아직 녹화되지 않았습니다. 대본과 발표자료는 지금 바로 볼 수 있습니다.</p><div class="bt"><a class="btn pri sm" href="${GH}/blob/main/docs/presentation.md" target="_blank" rel="noopener">발표 대본 읽기</a><a class="btn line sm" style="color:#dfe3ff" href="docs/cognipick_발표자료.pptx">발표자료 PPTX</a></div></div>`}
+const stage=$('#stage');
+function mountVideo(t){
+  stage.innerHTML=`<video controls playsinline preload="metadata" src="${V.src}">${V.track?`<track kind="subtitles" srclang="ko" src="${V.track}" default>`:''}</video>`;
+  const v=$('video',stage);
+  v.addEventListener('error',()=>{stage.innerHTML=slateHTML()+''},{once:true});
+  v.addEventListener('timeupdate',()=>markChapter(v.currentTime));
+  v.addEventListener('loadedmetadata',()=>{if(t)v.currentTime=t;v.play().catch(()=>{})},{once:true});
+  return v;
+}
+function playAt(t){
+  if(V.status!=='ready')return;
+  $('#lecture').scrollIntoView({behavior:reduce?'auto':'smooth'});
+  const v=$('video',stage);
+  if(v){v.currentTime=t;v.play().catch(()=>{})}else mountVideo(t);
+}
+function markChapter(sec){
+  $$('#roll [data-t]').forEach(el=>{const t=+el.dataset.t,nx=+(el.parentElement.nextElementSibling?.firstElementChild?.dataset.t??1e9);
+    el.classList.toggle('cur',sec>=t&&sec<nx);el.classList.toggle('past',sec>=nx)});
+}
+if(V.status==='ready'){
+  stage.innerHTML=`<img class="poster" src="${V.poster}" alt="${V.title} 썸네일"/><button class="play" aria-label="${V.title} 재생"><i class="fa-solid fa-play" aria-hidden="true"></i></button>`;
+  $('.play',stage).onclick=()=>mountVideo(0);
+}else stage.innerHTML=slateHTML();
+$('#roll').innerHTML=SLIDES.map(([t,line,title],i)=>{
+  const inner=`<span class="tc tab">${fmt(t)}</span><span>${i+1}장 · ${esc(title)}<small>S-${String(i+1).padStart(2,'0')} · 대본 기준 예정</small></span>`;
+  return V.status==='ready'?`<li><button type="button" data-t="${t}">${inner}</button></li>`:`<li><a href="${GH}/blob/main/docs/presentation.md#L${line}" target="_blank" rel="noopener" data-t="${t}">${inner}</a></li>`}).join('');
+if(V.status==='ready')$$('#roll button').forEach(b=>b.onclick=()=>playAt(+b.dataset.t));
+$$('[data-slide]').forEach(a=>{const [t,line,title]=SLIDES[+a.dataset.slide-1];
+  a.textContent=`▶ 발표 ${a.dataset.slide}장 · ${fmt(t)} (${V.status==='ready'?'영상':'대본'})`;a.title=title;
+  if(V.status==='ready'){a.href='#lecture';a.onclick=e=>{e.preventDefault();playAt(t)}}else{a.href=`${GH}/blob/main/docs/presentation.md#L${line}`;a.target='_blank';a.rel='noopener'}});
+
+progress();
+})();
+</script>
 </body>
 </html>
